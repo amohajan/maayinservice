@@ -1,6 +1,7 @@
 // Turns the files in /content into the finished website in /dist.
 // Netlify runs this by itself every time something is saved in /admin or pushed to GitHub.
 import { readFileSync, writeFileSync, cpSync, rmSync, mkdirSync } from 'node:fs';
+import { buildBaby } from './baby.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`./content/${name}.json`, import.meta.url), 'utf8'));
 const settings = read('settings');
@@ -13,6 +14,7 @@ const pages = {
   improvement: { ...read('improvement'), url: '/home-improvement/', form: 'enquiry' },
   interior: { ...read('interior'), url: '/home-interior/', form: 'interior-enquiry' },
 };
+const babyShop = read('baby');
 // Each side also has a page for people who want to work with the company.
 for (const side of ['improvement', 'interior']) {
   const jobs = read(`${side}-jobs`);
@@ -127,9 +129,10 @@ const render = {
 <section class="wrap choose" id="${s.id}">
   <div class="intro"><h1>${esc(s.heading)}</h1>${paragraphs(s.text)}</div>
   <div class="choices-plan">${(s.items ?? [])
+    .filter((x) => x.page !== 'baby' || babyShop.visible !== false)
     .map(
       (x) => `
-    <a class="choice" href="${esc(pages[x.page]?.url ?? '/')}">
+    <a class="choice" href="${esc(x.page === 'baby' ? '/baby/' : (pages[x.page]?.url ?? '/'))}">
       <span class="room-photo">${when(x.photo, img(x.photo, x.photo_description, { sizes: '(max-width: 760px) 100vw, 55vw', eager: true }))}</span>
       <span class="tape">${esc(x.title)}</span>
       <span class="choice-text"><span>${esc(x.text)}</span><span class="button">${esc(x.button_label || x.title)}</span></span>
@@ -459,6 +462,10 @@ for (const key of Object.keys(pages)) {
   mkdirSync(`dist${current.url}`, { recursive: true });
   writeFileSync(`dist${current.url}index.html`, page({ title: current.seo_title || name, body, home: true, brand: current.brand_name || name }));
   console.log(`Built ${current.url} with ${sections.length} sections, ${services.length} services and ${photos.length} photos.`);
+}
+
+if (babyShop.visible !== false) {
+  buildBaby({ shop: babyShop, catalogue: read('baby-products'), settings, esc, when, paragraphs, img, slug, telHref, absolute });
 }
 
 openPage('home');

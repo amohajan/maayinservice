@@ -87,6 +87,9 @@ main > section.hero + section.services-plan:not(.contact) { padding-top: .5rem; 
 .choice-text > span:first-child { flex: 1 1 16rem; }
 .choice:hover .button { background: color-mix(in srgb, var(--button) 86%, black); }
 .choice:focus-visible { outline: 4px solid var(--tape); outline-offset: -4px; }
+.choices-plan:has(> :nth-child(3)) .choice-text { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; }
+.choices-plan:has(> :nth-child(3)) .choice-text > span:first-child { flex: 1; }
+.choices-plan:has(> :nth-child(3)) .tape { font-size: clamp(1.4rem, 2.2vw, 2rem); }
 .home { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 .home .brand img { height: 6.5rem; }
 .home main { flex: 1; display: flex; }

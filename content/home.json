@@ -1,12 +1,12 @@
 {
-  "brand_name": "Maayin Service",
-  "seo_title": "Maayin Service | Home improvement and home interior",
-  "seo_description": "Home improvement and home interior design from one company. Choose what you need.",
+  "brand_name": "Maayin",
+  "seo_title": "Maayin | Home improvement, interiors and baby products",
+  "seo_description": "Maayin brings together home improvement, home interiors and organic baby products.",
   "sections": [
     {
       "type": "choices",
       "visible": true,
-      "heading": "What does your home need?",
+      "heading": "What can we help you with?",
       "text": "",
       "items": [
         {
@@ -14,16 +14,24 @@
           "text": "Remodeling, repairs and upkeep, inside and out.",
           "photo": "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&q=75",
           "photo_description": "",
-          "button_label": "Go to home improvement",
+          "button_label": "Go to improvement",
           "page": "improvement"
         },
         {
           "title": "Home interior",
-          "text": "Design, measurements and decorating. First 30 minutes online are free.",
+          "text": "Design, measurements and decorating.",
           "photo": "https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&q=75",
           "photo_description": "",
-          "button_label": "Go to home interior",
+          "button_label": "Go to interiors",
           "page": "interior"
+        },
+        {
+          "title": "Baby products",
+          "text": "Organic clothes, toys and gifts.",
+          "photo": "https://images.unsplash.com/photo-1766918780914-e19d9de76d85?auto=format&fit=crop&q=75",
+          "photo_description": "",
+          "button_label": "Go to baby shop",
+          "page": "baby"
         }
       ]
     }

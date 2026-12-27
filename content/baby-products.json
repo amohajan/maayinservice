@@ -1,0 +1,335 @@
+{
+  "categories": [
+    {
+      "name": "Clothing",
+      "visible": true,
+      "text": "Bodysuits, rompers and sets",
+      "photo": "https://images.unsplash.com/photo-1766918780914-e19d9de76d85?auto=format&fit=crop&q=75",
+      "photo_description": "Row of baby clothes on wooden hangers",
+      "products": [
+        {
+          "name": "Safari bodysuits, set of 2",
+          "visible": true,
+          "in_stock": true,
+          "featured": true,
+          "price": 28,
+          "photo": "https://images.unsplash.com/photo-1569974641446-22542de88536?auto=format&fit=crop&q=75",
+          "photo_description": "Two printed baby bodysuits hanging on a rail",
+          "summary": "Two soft bodysuits with small animal prints.",
+          "details": "One white with elephants and giraffes, one spotted. Snaps at the bottom.",
+          "material": "Organic cotton",
+          "options": [
+            {
+              "name": "Size",
+              "choices": [
+                "0 to 3 months",
+                "3 to 6 months",
+                "6 to 12 months",
+                "12 to 18 months"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Dotty dress set",
+          "visible": true,
+          "in_stock": true,
+          "featured": true,
+          "price": 36,
+          "photo": "https://images.unsplash.com/photo-1560506840-ec148e82a604?auto=format&fit=crop&q=75",
+          "photo_description": "Yellow polka dot tops over ladybug print dresses",
+          "summary": "A yellow dotted top with a ladybug print dress.",
+          "details": "Wear them together or apart.",
+          "material": "Organic cotton",
+          "options": [
+            {
+              "name": "Size",
+              "choices": [
+                "0 to 3 months",
+                "3 to 6 months",
+                "6 to 12 months",
+                "12 to 18 months"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ribbed romper",
+          "visible": true,
+          "in_stock": true,
+          "featured": true,
+          "price": 32,
+          "photo": "https://images.unsplash.com/photo-1766918780914-e19d9de76d85?auto=format&fit=crop&q=75",
+          "photo_description": "Baby rompers in pink, cream and green on hangers",
+          "summary": "A one-piece romper in soft ribbed cotton.",
+          "details": "Snaps along the legs, long sleeves and room to move.",
+          "material": "Organic cotton",
+          "options": [
+            {
+              "name": "Size",
+              "choices": [
+                "0 to 3 months",
+                "3 to 6 months",
+                "6 to 12 months",
+                "12 to 18 months"
+              ]
+            },
+            {
+              "name": "Color",
+              "choices": [
+                "Rose",
+                "Cream",
+                "Sage"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Toys",
+      "visible": true,
+      "text": "Wooden toys to push, pull and stack",
+      "photo": "https://images.unsplash.com/photo-1560859251-d563a49c5e4a?auto=format&fit=crop&q=75",
+      "photo_description": "Wooden sailboats on wheels on a wood floor",
+      "products": [
+        {
+          "name": "Ring stacker",
+          "visible": true,
+          "in_stock": true,
+          "featured": true,
+          "price": 24,
+          "photo": "https://images.unsplash.com/photo-1618842676088-c4d48a6a7c9d?auto=format&fit=crop&q=75",
+          "photo_description": "Colorful wooden rings around a wooden post",
+          "summary": "Bright rings to stack, sort and knock over.",
+          "details": "Wooden rings in different sizes on a sturdy post.",
+          "material": "Wood",
+          "options": []
+        },
+        {
+          "name": "Sailboat on wheels",
+          "visible": true,
+          "in_stock": true,
+          "featured": true,
+          "price": 18,
+          "photo": "https://images.unsplash.com/photo-1560859251-d563a49c5e4a?auto=format&fit=crop&q=75",
+          "photo_description": "Wooden sailboats on wheels with peg people",
+          "summary": "A little boat that rolls, with a cloth sail and a sailor.",
+          "details": "Sold one at a time. Pick a color.",
+          "material": "Wood and cotton",
+          "options": [
+            {
+              "name": "Color",
+              "choices": [
+                "Yellow",
+                "Blue",
+                "Green"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Wooden train",
+          "visible": true,
+          "in_stock": true,
+          "featured": false,
+          "price": 34,
+          "photo": "https://images.unsplash.com/photo-1600987608520-29713f8cc23e?auto=format&fit=crop&q=75",
+          "photo_description": "Green, red and blue wooden train with flower wheels",
+          "summary": "A chunky train with blocks to load and unload.",
+          "details": "An engine and two cars that link together.",
+          "material": "Wood",
+          "options": []
+        },
+        {
+          "name": "Pull-along rabbit",
+          "visible": true,
+          "in_stock": true,
+          "featured": false,
+          "price": 26,
+          "photo": "https://images.unsplash.com/photo-1705089196718-832b8c1eb925?auto=format&fit=crop&q=75",
+          "photo_description": "Natural wood rabbit on wheels with a cord",
+          "summary": "A rabbit that follows wherever you go.",
+          "details": "Natural wood with rolling wheels and a pull cord. Use with an adult nearby.",
+          "material": "Wood",
+          "options": []
+        }
+      ]
+    },
+    {
+      "name": "Feeding",
+      "visible": true,
+      "text": "Bowls and spoons for first meals",
+      "photo": "https://images.unsplash.com/photo-1627251425713-afdd254ae6af?auto=format&fit=crop&q=75",
+      "photo_description": "Four baby bowls with wooden-handled spoons",
+      "products": [
+        {
+          "name": "Bowl and spoon",
+          "visible": true,
+          "in_stock": true,
+          "featured": true,
+          "price": 22,
+          "photo": "https://images.unsplash.com/photo-1627251425518-550ed68255ac?auto=format&fit=crop&q=75",
+          "photo_description": "Blue baby bowl with a wooden-handled spoon",
+          "summary": "A bowl that stays put and a spoon that fits small hands.",
+          "details": "The base grips the table. The spoon has a wooden handle.",
+          "material": "Silicone and wood",
+          "options": [
+            {
+              "name": "Color",
+              "choices": [
+                "Blue",
+                "Rose",
+                "Peach"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bowl and spoon, set of 4",
+          "visible": true,
+          "in_stock": true,
+          "featured": false,
+          "price": 78,
+          "photo": "https://images.unsplash.com/photo-1627251425713-afdd254ae6af?auto=format&fit=crop&q=75",
+          "photo_description": "Four bowls and spoons in blue, rose, peach and pink",
+          "summary": "One of each color, with matching spoons.",
+          "details": "Four bowls and four spoons.",
+          "material": "Silicone and wood",
+          "options": []
+        }
+      ]
+    },
+    {
+      "name": "Bath and care",
+      "visible": true,
+      "text": "Soap and towels for bath time",
+      "photo": "https://images.unsplash.com/photo-1584305574647-0cc949a2bb9f?auto=format&fit=crop&q=75",
+      "photo_description": "Two handmade soap bars, one tied with string",
+      "products": [
+        {
+          "name": "Handmade soap bar",
+          "visible": true,
+          "in_stock": true,
+          "featured": false,
+          "price": 9,
+          "photo": "https://images.unsplash.com/photo-1584305574647-0cc949a2bb9f?auto=format&fit=crop&q=75",
+          "photo_description": "Two handmade soap bars, one tied with string",
+          "summary": "A simple soap bar for the family bathroom.",
+          "details": "Check the ingredients before using it on a baby's skin.",
+          "material": "Ingredients to be added",
+          "options": [
+            {
+              "name": "Scent",
+              "choices": [
+                "Unscented",
+                "Lavender"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Soap gift set",
+          "visible": true,
+          "in_stock": true,
+          "featured": false,
+          "price": 32,
+          "photo": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&q=75",
+          "photo_description": "Four soap bars wrapped in paper with lavender",
+          "summary": "Four wrapped bars, ready to give.",
+          "details": "Four different bars tied with twine.",
+          "material": "Ingredients to be added",
+          "options": []
+        },
+        {
+          "name": "Waffle towel",
+          "visible": true,
+          "in_stock": true,
+          "featured": true,
+          "price": 26,
+          "photo": "https://images.unsplash.com/photo-1766727923658-ae4d4d837239?auto=format&fit=crop&q=75",
+          "photo_description": "Cream waffle-weave towel draped over a basket",
+          "summary": "A soft, thick towel for after the bath.",
+          "details": "Waffle weave with a flat woven edge.",
+          "material": "Organic cotton",
+          "options": []
+        }
+      ]
+    },
+    {
+      "name": "Blankets",
+      "visible": true,
+      "text": "Knitted layers for strollers and cuddles",
+      "photo": "https://images.unsplash.com/photo-1737044248827-52004f1583dd?auto=format&fit=crop&q=75",
+      "photo_description": "Two folded knitted blankets, grey and plum",
+      "products": [
+        {
+          "name": "Rolled knit blanket",
+          "visible": true,
+          "in_stock": true,
+          "featured": true,
+          "price": 48,
+          "photo": "https://images.unsplash.com/photo-1737044971301-6f478e2ab753?auto=format&fit=crop&q=75",
+          "photo_description": "Cream knitted blanket, half rolled",
+          "summary": "A chunky cream knit for the stroller or the sofa.",
+          "details": "For use while you are watching your baby. Keep loose blankets out of the crib for the first 12 months.",
+          "material": "Organic cotton",
+          "options": []
+        },
+        {
+          "name": "Basket knit blanket",
+          "visible": true,
+          "in_stock": true,
+          "featured": false,
+          "price": 52,
+          "photo": "https://images.unsplash.com/photo-1737044248827-52004f1583dd?auto=format&fit=crop&q=75",
+          "photo_description": "Folded grey blanket on top of a plum one",
+          "summary": "A textured knit in two quiet colors.",
+          "details": "For use while you are watching your baby. Keep loose blankets out of the crib for the first 12 months.",
+          "material": "Organic cotton",
+          "options": [
+            {
+              "name": "Color",
+              "choices": [
+                "Grey",
+                "Plum"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gift sets",
+      "visible": true,
+      "text": "Ready-made presents for new arrivals",
+      "photo": "https://images.unsplash.com/photo-1636905206149-bc3217e6a198?auto=format&fit=crop&q=75",
+      "photo_description": "Baby outfit, hat and toy lion laid out in a basket",
+      "products": [
+        {
+          "name": "New baby gift basket",
+          "visible": true,
+          "in_stock": true,
+          "featured": false,
+          "price": 85,
+          "photo": "https://images.unsplash.com/photo-1636905206149-bc3217e6a198?auto=format&fit=crop&q=75",
+          "photo_description": "Romper, knitted hat, socks and a toy lion in a basket",
+          "summary": "A romper, hat, socks and a soft lion in a basket.",
+          "details": "Choose the size, and tell us in your order if you would like a note inside.",
+          "material": "Organic cotton",
+          "options": [
+            {
+              "name": "Size",
+              "choices": [
+                "0 to 3 months",
+                "3 to 6 months",
+                "6 to 12 months",
+                "12 to 18 months"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

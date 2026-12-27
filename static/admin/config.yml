@@ -84,7 +84,7 @@ collections:
               - { name: photo_description, label: Photo description, widget: string, required: false, hint: Read aloud to blind visitors. }
 
       - name: home
-        label: Main page (the two choices)
+        label: Main page (the choices)
         file: content/home.json
         format: json
         fields:
@@ -121,6 +121,7 @@ collections:
                         options:
                           - { label: Home improvement page, value: improvement }
                           - { label: Home interior page, value: interior }
+                          - { label: Maayin Baby shop, value: baby }
 
       - name: improvement
         label: Home improvement page
@@ -372,6 +373,85 @@ collections:
           - *seo_title
           - *seo_description
           - *sections
+
+      - name: baby
+        label: "Maayin Baby: shop front"
+        file: content/baby.json
+        format: json
+        fields:
+          - { name: visible, label: Show the shop, widget: boolean, default: true, required: false, hint: Turn off to hide the shop and its choice on the main page. }
+          - { name: accept_orders, label: Accept orders, widget: boolean, default: false, required: false, hint: Turn on only when the products and prices are real. While it is off the shop is a preview and Google does not list it. }
+          - *brand_name
+          - *seo_title
+          - *seo_description
+          - { name: closed_message, label: Message while orders are off, widget: string, required: false }
+          - { name: heading, label: Headline, widget: string }
+          - { name: text, label: Text, widget: text, required: false }
+          - { name: button_label, label: Button text, widget: string }
+          - { name: photo, label: Main photo, widget: image, required: false }
+          - { name: photo_description, label: Photo description, widget: string, required: false }
+          - { name: featured_heading, label: Heading above the favorites, widget: string }
+          - { name: note_heading, label: Organic note heading, widget: string, required: false }
+          - { name: note_text, label: Organic note text, widget: text, required: false }
+          - { name: steps_heading, label: Heading above the ordering steps, widget: string, required: false }
+          - name: steps
+            label: Ordering steps
+            label_singular: step
+            widget: list
+            required: false
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text, required: false }
+          - { name: checkout_note, label: Note under the subtotal, widget: text, required: false }
+          - { name: success_heading, label: Heading after ordering, widget: string }
+          - { name: success_text, label: Text after ordering, widget: text, required: false }
+
+      - name: baby-products
+        label: "Maayin Baby: products"
+        file: content/baby-products.json
+        format: json
+        fields:
+          - name: categories
+            label: Categories
+            label_singular: category
+            widget: list
+            collapsed: true
+            summary: "{{name}}"
+            hint: Open a category to see its products. Drag to reorder.
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: visible, label: Show in the shop, widget: boolean, default: true, required: false }
+              - { name: text, label: Short line, widget: string, required: false }
+              - { name: photo, label: Photo, widget: image, required: false }
+              - { name: photo_description, label: Photo description, widget: string, required: false }
+              - name: products
+                label: Products
+                label_singular: product
+                widget: list
+                collapsed: true
+                summary: "{{name}}"
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: price, label: Price in dollars, widget: number, value_type: float, min: 0, step: 0.01 }
+                  - { name: visible, label: Show in the shop, widget: boolean, default: true, required: false }
+                  - { name: in_stock, label: In stock, widget: boolean, default: true, required: false }
+                  - { name: featured, label: Show in favorites, widget: boolean, default: false, required: false }
+                  - { name: photo, label: Photo, widget: image, required: false }
+                  - { name: photo_description, label: Photo description, widget: string, required: false, hint: Read aloud to blind visitors. }
+                  - { name: summary, label: Short line, widget: string, required: false }
+                  - { name: details, label: Full description, widget: text, required: false }
+                  - { name: material, label: Made from, widget: string, required: false }
+                  - name: options
+                    label: Choices for the customer
+                    label_singular: choice
+                    widget: list
+                    required: false
+                    summary: "{{name}}"
+                    hint: For example Size or Color.
+                    fields:
+                      - { name: name, label: Name, widget: string }
+                      - { name: choices, label: Options, label_singular: option, widget: list, field: { name: option, label: Option, widget: string } }
 
       - name: settings
         label: Company details and colors
