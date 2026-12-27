@@ -61,8 +61,8 @@ ${when(!open, '<meta name="robots" content="noindex">')}
 <a class="skip" href="#main">Skip to content</a>
 ${when(!open && shop.closed_message, `<p class="notice">${esc(shop.closed_message)}</p>`)}
 <header class="top"><div class="wrap">
-  <a class="brand" href="/baby/">${when(settings.logo, `<img src="${esc(settings.logo)}" alt="">`)}<span>${esc(brand)}</span></a>
-  <nav aria-label="Main"><a href="/baby/shop/"${when(current === 'shop', ' aria-current="page"')}>Shop all</a><a href="/baby/#categories">Categories</a><a href="/">All of Maayin</a></nav>
+  <a class="brand" href="/">${when(settings.logo, `<img src="${esc(settings.logo)}" alt="">`)}<span>${esc(brand)}</span></a>
+  <nav aria-label="Main"><a href="/baby/shop/"${when(current === 'shop', ' aria-current="page"')}>Shop all</a><a href="/baby/#categories">Categories</a></nav>
   <a class="bag-link" href="/baby/bag/"${when(current === 'bag', ' aria-current="page"')}>Bag <span class="bag-count" data-bag-count>0</span></a>
 </div></header>
 <main id="main">${body}</main>

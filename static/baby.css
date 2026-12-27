@@ -149,7 +149,7 @@ input[aria-invalid] { border: 2px solid #A32015 !important; }
   .hero-text { padding-bottom: 0; }
   .rainbow { width: min(100%, 24rem); margin: 0 auto; }
   .top .wrap { flex-wrap: wrap; padding-block: .4rem 0; }
-  .top nav { order: 3; width: 100%; justify-content: space-between; gap: 0; border-top: 1px solid var(--line); }
+  .top nav { order: 3; width: 100%; justify-content: flex-start; gap: 2rem; border-top: 1px solid var(--line); }
   .brand img { height: 3.4rem; }
   .brand { font-size: 1.25rem; }
   html { scroll-padding-top: 8rem; }

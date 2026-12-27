@@ -39,8 +39,8 @@ h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
 .brand span { text-wrap: balance; }
 .brand img { height: 4.5rem; width: auto; max-width: 11rem; object-fit: contain; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-.site-header nav a, .header-actions > a:not(.button) { padding-block: .4rem; text-decoration: none; font-weight: 550; }
-.site-header nav a:hover, .header-actions > a:not(.button):hover { text-decoration: underline; text-underline-offset: .3em; }
+.site-header nav a { padding-block: .4rem; text-decoration: none; font-weight: 550; }
+.site-header nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
 .site-header nav .switch { padding-left: 1.5rem; border-left: 1px solid var(--line); color: var(--button); font-weight: 700; }
 .header-actions { display: flex; align-items: center; gap: 1.25rem; }
 
@@ -230,7 +230,6 @@ dialog::backdrop { background: rgb(20 25 28 / .72); }
   .brand { flex: 1 1 0; gap: .6rem; max-width: 14rem; font-size: .95rem; }
   .brand img { height: 3.6rem; }
   .button.small { padding: .55rem .8rem; font-size: .95rem; }
-  .header-actions > a:not(.button) { display: none; }
   .plan-row, .plan-row:first-child { display: grid; gap: var(--wall); height: auto; }
   .room { height: 14rem; }
   .gallery { grid-template-columns: 1fr 1fr; gap: 1.25rem .6rem; }
@@ -245,4 +244,3 @@ dialog::backdrop { background: rgb(20 25 28 / .72); }
 @media (max-width: 480px) { .dialog-text ul.long { columns: 1; } .pair { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .choice { transition: none; } }
 @media (max-width: 1160px) { .site-header nav .jobs-link { display: none; } }
-@media (max-width: 1299px) { body:not(.home) .header-actions > a:not(.button) { display: none; } }

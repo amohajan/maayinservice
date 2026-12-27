@@ -420,7 +420,6 @@ ${when(settings.announcement, `<p class="announcement">${esc(settings.announceme
       .join('')}</nav>`,
   )}
   <div class="header-actions">
-    ${when(settings.phone, `<a href="${esc(telHref(settings.phone))}">${esc(settings.phone)}</a>`)}
     ${when(home && contactId && settings.header_button, `<a class="button small" href="#${contactId}">${esc(current.parent ? 'Apply' : settings.header_button)}</a>`)}
   </div>
 </div></header>
