@@ -1,0 +1,83 @@
+{
+  "visible": true,
+  "brand_name": "Maayin Home Improvement Services",
+  "menu_name": "Work with us",
+  "seo_title": "Work with us | Maayin Home Improvement Services",
+  "seo_description": "Apply to work with Maayin Home Improvement Services as an employee or subcontractor.",
+  "sections": [
+    {
+      "type": "hero",
+      "visible": true,
+      "heading": "Work with us in home improvement.",
+      "text": "Whether you are an experienced tradesperson, a helper or a subcontractor, we would like to hear from you.",
+      "button_label": ""
+    },
+    {
+      "type": "contact",
+      "visible": true,
+      "menu_label": "",
+      "heading": "Tell us about yourself",
+      "text": "Add your CV and photos of your work if you have them. We will contact you if there is a fit.\n\nPlease do not send ID documents or your Social Security number through this form.",
+      "button_label": "Send application",
+      "success_heading": "Application sent",
+      "success_text": "Thank you for your interest in working with us. We have your details and will contact you if there is a fit.",
+      "services_label": "What kind of work do you do?",
+      "services_error": "Choose at least one kind of work.",
+      "message_label": "Tell us about your experience",
+      "message_limit": 500,
+      "extra_questions": [
+        {
+          "label": "How would you like to work with us?",
+          "kind": "choice",
+          "choices": [
+            "Employee",
+            "Subcontractor",
+            "Either"
+          ],
+          "required": true
+        },
+        {
+          "label": "Years of experience",
+          "kind": "choice",
+          "choices": [
+            "Less than 1 year",
+            "1 to 3 years",
+            "4 to 10 years",
+            "More than 10 years"
+          ],
+          "required": true
+        },
+        {
+          "label": "City and ZIP code",
+          "kind": "short",
+          "choices": [],
+          "required": true
+        },
+        {
+          "label": "Licenses, certifications or insurance you hold",
+          "kind": "short",
+          "choices": [],
+          "required": false
+        }
+      ],
+      "email_subject": "New application: home improvement",
+      "uploads": [
+        {
+          "label": "CV or resume",
+          "kind": "document",
+          "required": false
+        },
+        {
+          "label": "Work sample 1",
+          "kind": "sample",
+          "required": false
+        },
+        {
+          "label": "Work sample 2",
+          "kind": "sample",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

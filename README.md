@@ -1,10 +1,12 @@
 # Maayin Service
 
-A website with a private editor at `/admin`. It has three pages:
+A website with a private editor at `/admin`. It has five pages:
 
 - `/` the main page, where visitors choose
 - `/home-improvement/`
 - `/home-interior/`
+- `/home-improvement/work-with-us/`
+- `/home-interior/work-with-us/`
 
 Every save in the editor goes to GitHub, and Netlify rebuilds the site by itself, usually within a minute or two.
 
@@ -46,13 +48,16 @@ Each person who edits the site needs a free GitHub account, added to the reposit
 | Photo gallery | Upload, caption and reorder photos, and choose which page they are on. |
 | Main page | The name beside the logo, the question, and the text and photo of the two choices. |
 | Home improvement page, Home interior page | Reorder, add or hide parts of each page. About, How it works, Reviews and Questions are ready but hidden. |
+| Work with us (one for each side) | The application pages. Turn off **Accept applications** to hide a page and its links. |
 | Company details and colors | Phone, email, address, hours, Pennsylvania contractor registration number, logo, social links, announcement bar, colors and Google description. |
 
 The online and in-person consultation options, including the prices, are under **Home interior page > Ways to work with us**.
 
 To change the description box or ask customers something else, open a page and then **Enquiry form**.
 
-Each page has its own form. In Netlify they are called `enquiry` (home improvement) and `interior-enquiry` (home interior). An email notification set to **Any form** covers both.
+Each page has its own form. In Netlify they are called `enquiry` (home improvement), `interior-enquiry` (home interior), `improvement-application` and `interior-application` (work with us). An email notification set to **Any form** covers all of them.
+
+The Work with us forms accept a CV and two work samples. Netlify allows one file per box and 8 MB per form, so the site stops at 7 MB. Files are kept with each application on the **Forms** page in Netlify. They contain personal details, so delete applications you no longer need.
 
 ## Photos
 

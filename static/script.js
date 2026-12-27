@@ -106,6 +106,53 @@ if (form) {
     });
   }
 
+  // Uploads: Netlify refuses anything over 8 MB in total, so photos are made
+  // smaller in the browser and the total is checked before sending.
+  const MAX_TOTAL = 7 * 1024 * 1024;
+  const files = $$('input[type="file"]', form);
+  const uploadsError = document.getElementById('uploads-error');
+  const showUploadError = (text) => {
+    uploadsError.textContent = text;
+    uploadsError.hidden = !text;
+  };
+  const wrongType = (input) => {
+    const file = input.files[0];
+    return file && !input.accept.split(',').includes(`.${file.name.split('.').pop().toLowerCase()}`);
+  };
+  const typeError = (input) => `${input.files[0].name} cannot be used here. Choose one of these: ${input.accept.replaceAll('.', '').replaceAll(',', ', ')}.`;
+  files.forEach((input) => {
+    const remove = input.parentElement.querySelector('.remove');
+    input.addEventListener('change', () => {
+      remove.hidden = !input.files.length;
+      showUploadError(wrongType(input) ? typeError(input) : '');
+    });
+    remove.addEventListener('click', () => {
+      input.value = '';
+      remove.hidden = true;
+      showUploadError('');
+      input.focus();
+    });
+  });
+  async function smaller(file) {
+    if (!/\.(jpe?g|png|webp|heic)$/i.test(file.name) || file.size < 900 * 1024) return file;
+    try {
+      const picture = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      const scale = Math.min(1, 2000 / Math.max(picture.width, picture.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(picture.width * scale);
+      canvas.height = Math.round(picture.height * scale);
+      const ink = canvas.getContext('2d');
+      ink.fillStyle = '#fff';
+      ink.fillRect(0, 0, canvas.width, canvas.height);
+      ink.drawImage(picture, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.85));
+      if (!blob || blob.size >= file.size) return file;
+      return new File([blob], file.name.replace(/\.\w+$/, '.jpg'), { type: 'image/jpeg' });
+    } catch {
+      return file; // a photo this browser cannot open is sent as it is
+    }
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     formError.hidden = true;
@@ -122,16 +169,40 @@ if (form) {
       boxes[0].focus();
       return;
     }
+    const wrong = files.find(wrongType);
+    if (wrong) {
+      showUploadError(typeError(wrong));
+      wrong.focus();
+      return;
+    }
+    const buttonText = button.textContent;
     button.disabled = true;
     // Send the ticked services as one readable line, such as "Kitchen, Painting".
     const data = new FormData(form);
     data.set('services', data.getAll('services[]').join(', '));
     data.delete('services[]');
     try {
+      let total = 0;
+      for (const input of files) {
+        if (!input.files.length) {
+          data.delete(input.name);
+          continue;
+        }
+        button.textContent = 'Sending your files…';
+        const file = await smaller(input.files[0]);
+        total += file.size;
+        data.set(input.name, file, file.name);
+      }
+      if (total > MAX_TOTAL) {
+        showUploadError(`Your files add up to ${(total / 1048576).toFixed(1)} MB. The limit is 7 MB, so remove one or choose smaller files.`);
+        return;
+      }
       const response = await fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(data).toString(),
+        // With files, the browser has to set the content type itself.
+        ...(files.length
+          ? { body: data }
+          : { headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() }),
       });
       if (!response.ok) throw new Error(response.status);
       const sent = document.querySelector('.sent');
@@ -142,6 +213,7 @@ if (form) {
       formError.hidden = false;
     } finally {
       button.disabled = false;
+      button.textContent = buttonText;
     }
   });
 }

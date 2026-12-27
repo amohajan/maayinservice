@@ -144,6 +144,13 @@
         }
       ],
       "email_subject": "New home interior enquiry"
+    },
+    {
+      "type": "work_with_us",
+      "visible": true,
+      "heading": "Work in interiors?",
+      "text": "Designers, decorators and stylists: tell us about yourself and your work.",
+      "button_label": "Work with us"
     }
   ]
 }

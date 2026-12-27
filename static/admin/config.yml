@@ -273,6 +273,15 @@ collections:
                     fields:
                       - { name: question, label: Question, widget: string }
                       - { name: answer, label: Answer, widget: text }
+              - name: work_with_us
+                label: Work with us invitation
+                widget: object
+                summary: "Work with us invitation: {{heading}}"
+                fields:
+                  - *visible
+                  - *heading
+                  - *text
+                  - { name: button_label, label: Button text, widget: string }
               - name: contact
                 label: Enquiry form
                 widget: object
@@ -285,6 +294,8 @@ collections:
                   - { name: button_label, label: Button text, widget: string, default: Send enquiry }
                   - { name: success_heading, label: Heading after sending, widget: string }
                   - { name: success_text, label: Text after sending, widget: text, required: false }
+                  - { name: services_label, label: Question above the services, widget: string, required: false, hint: Leave empty for "Services required". }
+                  - { name: services_error, label: Message if no service is chosen, widget: string, required: false }
                   - { name: message_label, label: Description box label, widget: string, required: false, hint: Leave empty to remove the box. }
                   - { name: message_limit, label: Description box character limit, widget: number, value_type: int, min: 1, default: 500, required: false }
                   - { name: email_subject, label: Subject of the email you receive, widget: string, required: false }
@@ -309,11 +320,53 @@ collections:
                       - { name: choices, label: Choices, label_singular: choice, widget: list, required: false, hint: Only for "Pick from a list"., field: { name: choice, label: Choice, widget: string } }
                       - { name: required, label: Must be answered, widget: boolean, default: false, required: false }
 
+                  - name: uploads
+                    label: File uploads
+                    label_singular: upload box
+                    widget: list
+                    required: false
+                    summary: "{{label}}"
+                    hint: One file per box, up to 7 MB altogether.
+                    fields:
+                      - { name: label, label: Label, widget: string }
+                      - name: kind
+                        label: Accepts
+                        widget: select
+                        default: sample
+                        options:
+                          - { label: "Documents (PDF, Word, photo)", value: document }
+                          - { label: "Work samples (PDF, photo)", value: sample }
+                      - { name: required, label: Must be added, widget: boolean, default: false, required: false }
+
       - name: interior
         label: Home interior page
         file: content/interior.json
         format: json
         fields:
+          - *brand_name
+          - *menu_name
+          - *seo_title
+          - *seo_description
+          - *sections
+
+      - name: improvement-jobs
+        label: "Work with us: home improvement"
+        file: content/improvement-jobs.json
+        format: json
+        fields:
+          - { name: visible, label: Accept applications, widget: boolean, default: true, required: false, hint: Turn off to hide this page and every link to it. }
+          - *brand_name
+          - *menu_name
+          - *seo_title
+          - *seo_description
+          - *sections
+
+      - name: interior-jobs
+        label: "Work with us: home interior"
+        file: content/interior-jobs.json
+        format: json
+        fields:
+          - { name: visible, label: Accept applications, widget: boolean, default: true, required: false, hint: Turn off to hide this page and every link to it. }
           - *brand_name
           - *menu_name
           - *seo_title

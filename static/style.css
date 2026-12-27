@@ -138,6 +138,12 @@ main > section.hero + section.services-plan:not(.contact) { padding-top: .5rem; 
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { padding-block: 1rem; font-size: 1.15rem; font-weight: 650; cursor: pointer; }
 
+/* Invitation to work with the company */
+.join { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 3rem; padding: clamp(1.5rem, 3vw, 2.5rem); border: var(--wall) solid var(--ink); background: var(--bg); }
+.join > div { flex: 1 1 22rem; }
+.join h2 { margin-bottom: .6rem; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+.join p { margin: 0; }
+
 /* Enquiry form */
 .contact { background: color-mix(in srgb, var(--tape) 36%, var(--page-top)); color: var(--ink); padding-block: clamp(3rem, 6.5vw, 6rem); }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2.5rem 4.5rem; align-items: start; }
@@ -166,6 +172,11 @@ legend { padding: 0; margin-bottom: .6rem; }
 .choices input:checked + span::before { content: "\2713\00a0"; }
 .choices input:focus-visible + span { outline: 3px solid var(--button); outline-offset: 2px; }
 textarea { resize: vertical; }
+.uploads { display: grid; gap: 1.1rem; }
+.upload > div { display: flex; align-items: center; gap: .5rem; }
+.upload input[type="file"] { min-width: 0; padding: .5rem; cursor: pointer; }
+.upload input::file-selector-button { margin-right: .8rem; padding: .5rem .9rem; border: 0; border-radius: 3px; background: color-mix(in srgb, var(--button) 14%, #fff); color: var(--button); font: inherit; font-weight: 650; cursor: pointer; }
+.remove { flex: none; padding: .6rem; border: 0; background: none; color: #A32015; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .count { margin: 0; font-size: .95rem; color: #566168; }
 form .button { justify-self: start; }
 .error { margin: .6rem 0 0; color: #A32015; font-weight: 600; }
@@ -230,4 +241,5 @@ dialog::backdrop { background: rgb(20 25 28 / .72); }
 }
 @media (max-width: 480px) { .dialog-text ul.long { columns: 1; } .pair { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .choice { transition: none; } }
-@media (max-width: 1120px) { body:not(.home) .header-actions > a:not(.button) { display: none; } }
+@media (max-width: 1160px) { .site-header nav .jobs-link { display: none; } }
+@media (max-width: 1299px) { body:not(.home) .header-actions > a:not(.button) { display: none; } }

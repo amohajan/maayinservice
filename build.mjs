@@ -13,6 +13,13 @@ const pages = {
   improvement: { ...read('improvement'), url: '/home-improvement/', form: 'enquiry' },
   interior: { ...read('interior'), url: '/home-interior/', form: 'interior-enquiry' },
 };
+// Each side also has a page for people who want to work with the company.
+for (const side of ['improvement', 'interior']) {
+  const jobs = read(`${side}-jobs`);
+  if (jobs.visible === false) continue; // not taking applications: no page and no links to it
+  pages[`${side}Jobs`] = { ...jobs, url: `${pages[side].url}work-with-us/`, form: `${side}-application`, side, parent: pages[side] };
+  pages[side].jobs = pages[`${side}Jobs`];
+}
 
 /* ---------- helpers ---------- */
 
@@ -68,8 +75,9 @@ let current, sections, services, photos, contactId, menu;
 function openPage(key) {
   current = pages[key];
   sections = (current.sections ?? []).filter((s) => s.visible !== false);
-  services = allServices.filter((s) => s.kind === key || s.kind === 'form');
-  photos = allPhotos.filter((p) => !p.page || p.page === 'both' || p.page === key);
+  const side = current.side ?? key;
+  services = allServices.filter((s) => s.kind === side || (s.kind === 'form' && !current.parent));
+  photos = allPhotos.filter((p) => !p.page || p.page === 'both' || p.page === side);
   const used = new Set();
   for (const s of sections) {
     const base = s.type === 'contact' ? 'enquiry' : slug(s.menu_label || s.heading || s.type);
@@ -236,6 +244,18 @@ const render = {
   <div class="faq">${(s.items ?? []).map((x) => `<details><summary>${esc(x.question)}</summary>${paragraphs(x.answer)}</details>`).join('')}</div>
 </section>`,
 
+  work_with_us: (s) =>
+    when(
+      current.jobs,
+      `
+<section class="wrap" id="${s.id}">
+  <div class="join">
+    <div>${when(s.heading, `<h2>${esc(s.heading)}</h2>`)}${paragraphs(s.text)}</div>
+    <a class="button" href="${current.jobs?.url}">${esc(s.button_label || 'Work with us')}</a>
+  </div>
+</section>`,
+    ),
+
   contact(s) {
     const details = [
       settings.phone && ['Phone', `<a href="${esc(telHref(settings.phone))}">${esc(settings.phone)}</a>`],
@@ -258,6 +278,12 @@ const render = {
             : `<input ${attrs} type="${q.kind === 'date' ? 'date' : 'text'}">`;
       return `<div class="field"><label for="${id}">${esc(q.label)}${q.required ? '' : ' (optional)'}</label>${field}</div>`;
     };
+    const uploads = (s.uploads ?? []).filter((u) => u.label);
+    const upload = (u, i) => {
+      const types = u.kind === 'document' ? '.pdf,.doc,.docx,.jpg,.jpeg,.png' : '.pdf,.jpg,.jpeg,.png,.webp,.heic';
+      return `<div class="field upload"><label for="upload-${i}">${esc(u.label)}${u.required ? '' : ' (optional)'}</label>
+            <div><input id="upload-${i}" name="${esc(u.label)}" type="file" accept="${types}"${u.required ? ' required' : ''} aria-describedby="uploads-note uploads-error"><button type="button" class="remove" aria-label="Remove ${esc(u.label)}" hidden>Remove</button></div></div>`;
+    };
     return `
 <section class="contact" id="${s.id}">
   <div class="wrap contact-grid">
@@ -267,7 +293,7 @@ const render = {
       ${when(details.length, `<dl>${details.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`)}
     </div>
     <div class="form-card">
-      <form name="${current.form}" class="enquiry-form" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-website">
+      <form name="${current.form}" class="enquiry-form" method="POST"${when(uploads.length, ' enctype="multipart/form-data"')} action="/thanks.html" data-netlify="true" netlify-honeypot="company-website">
         <input type="hidden" name="form-name" value="${current.form}">
         <input type="hidden" name="subject" value="${esc(s.email_subject || 'New website enquiry')}">
         <input type="hidden" name="services">
@@ -278,17 +304,23 @@ const render = {
           <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="email-error" pattern="[^\\s@]+@[^\\s@]+\\.[A-Za-z]{2,}" title="An email address such as name@example.com"><p class="error" id="email-error" hidden></p></div>
         </div>
         <fieldset aria-describedby="services-error">
-          <legend>Services required</legend>
+          <legend>${esc(s.services_label || 'Services required')}</legend>
           <div class="choices">${services.map((x) => `<label><input type="checkbox" name="services[]" value="${esc(x.name)}" data-for="${x.id}"><span>${esc(x.name)}</span></label>`).join('')}</div>
-          <p class="error" id="services-error" hidden>Choose at least one service.</p>
+          <p class="error" id="services-error" hidden>${esc(s.services_error || 'Choose at least one service.')}</p>
         </fieldset>
         ${when(
           s.message_label,
           `<div class="field"><label for="message">${esc(s.message_label)} (optional)</label><textarea id="message" name="message" rows="5" maxlength="${limit}" aria-describedby="message-count"></textarea><p class="count" id="message-count">Up to ${limit} characters</p></div>`,
         )}
         ${(s.extra_questions ?? []).map(extra).join('')}
+        ${when(
+          uploads.length,
+          `<div class="uploads">${uploads.map(upload).join('')}
+          <p class="count" id="uploads-note">PDF, Word or photos, one file per box, up to 7 MB altogether. Large photos are made smaller for you.</p>
+          <p class="error" id="uploads-error" role="alert" hidden></p></div>`,
+        )}
         <button class="button" type="submit">${esc(s.button_label || 'Send enquiry')}</button>
-        <p class="error" id="form-error" role="alert" hidden>Your enquiry was not sent. Check your connection and try again${settings.phone ? `, or call ${esc(settings.phone)}` : ''}.</p>
+        <p class="error" id="form-error" role="alert" hidden>Your details were not sent. Check your connection and try again${settings.phone ? `, or call ${esc(settings.phone)}` : ''}.</p>
       </form>
       <div class="sent" tabindex="-1" hidden>
         <h3>${esc(s.success_heading || 'Enquiry sent')}</h3>
@@ -301,7 +333,7 @@ const render = {
 };
 
 const dialogs = () => services
-  .filter((x) => x.kind !== 'form')
+  .filter((x) => x.kind !== 'form' && sections.some((s) => s.type === 'services'))
   .map(
     (x) => `
 <dialog class="service-dialog" id="${x.id}" aria-labelledby="${x.id}-title">
@@ -374,15 +406,19 @@ ${when(settings.announcement, `<p class="announcement">${esc(settings.announceme
 <header class="site-header"><div class="wrap header-row">
   <a class="brand" href="/">${when(settings.logo, `<img src="${esc(settings.logo)}" alt="${settings.show_name === false ? esc(brand) : ''}">`)}${when(!settings.logo || settings.show_name !== false, `<span>${esc(brand)}</span>`)}</a>
   ${when(
-    home && current !== pages.home,
-    `<nav aria-label="Main">${menu.map((s) => `<a href="#${s.id}">${esc(s.menu_label)}</a>`).join('')}${[pages.improvement, pages.interior]
+    current.parent && home,
+    `<nav aria-label="Main">${[pages.improvement, pages.interior].map((p) => `<a href="${p.url}">${esc(p.menu_name)}</a>`).join('')}</nav>`,
+  )}
+  ${when(
+    home && current !== pages.home && !current.parent,
+    `<nav aria-label="Main">${menu.map((s) => `<a href="#${s.id}">${esc(s.menu_label)}</a>`).join('')}${when(current.jobs, `<a class="jobs-link" href="${current.jobs?.url}">${esc(current.jobs?.menu_name)}</a>`)}${[pages.improvement, pages.interior]
       .filter((p) => p !== current)
       .map((p) => `<a class="switch" href="${p.url}">${esc(p.menu_name).replace(/^Home /, '<span>Home </span>')}</a>`)
       .join('')}</nav>`,
   )}
   <div class="header-actions">
     ${when(settings.phone, `<a href="${esc(telHref(settings.phone))}">${esc(settings.phone)}</a>`)}
-    ${when(home && contactId && settings.header_button, `<a class="button small" href="#${contactId}">${esc(settings.header_button)}</a>`)}
+    ${when(home && contactId && settings.header_button, `<a class="button small" href="#${contactId}">${esc(current.parent ? 'Apply' : settings.header_button)}</a>`)}
   </div>
 </div></header>
 <main id="main">${body}</main>
@@ -391,6 +427,13 @@ ${when(settings.announcement, `<p class="announcement">${esc(settings.announceme
   ${when(
     settings.phone || settings.email,
     `<p class="footer-contact">${when(settings.phone, `<a href="${esc(telHref(settings.phone))}">${esc(settings.phone)}</a>`)}${when(settings.email, `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>`)}</p>`,
+  )}
+  ${when(
+    home && !current.parent,
+    `<p class="footer-contact">${(current.jobs ? [current] : current === pages.home ? [pages.improvement, pages.interior] : [])
+      .filter((p) => p.jobs)
+      .map((p) => `<a href="${p.jobs.url}">${esc(p.jobs.menu_name)}${current === pages.home ? `: ${esc(p.menu_name).toLowerCase()}` : ''}</a>`)
+      .join('')}</p>`,
   )}
   ${when(social.length, `<ul>${social.map((x) => `<li><a href="${esc(link(x.url))}" rel="noopener">${esc(x.name)}</a></li>`).join('')}</ul>`)}
 </footer>
@@ -418,7 +461,8 @@ for (const key of Object.keys(pages)) {
   console.log(`Built ${current.url} with ${sections.length} sections, ${services.length} services and ${photos.length} photos.`);
 }
 
-const contact = sections.find((s) => s.type === 'contact');
+openPage('home');
+const contact = pages.improvement.sections.find((s) => s.type === 'contact');
 writeFileSync(
   'dist/thanks.html',
   page({

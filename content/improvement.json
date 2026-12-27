@@ -99,6 +99,13 @@
       "message_limit": 500,
       "extra_questions": [],
       "email_subject": "New home improvement enquiry"
+    },
+    {
+      "type": "work_with_us",
+      "visible": true,
+      "heading": "Skilled in a trade?",
+      "text": "Tell us what you do and how you would like to work with us.",
+      "button_label": "Work with us"
     }
   ]
 }
