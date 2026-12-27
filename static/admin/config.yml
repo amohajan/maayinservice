@@ -1,0 +1,303 @@
+# What the company can edit at /admin.
+# build.mjs fills in the repository and branch, so there is nothing to change here.
+backend:
+  name: github
+  repo: __REPO__
+  branch: __BRANCH__
+
+media_folder: static/uploads
+public_folder: /uploads
+
+# Shrinks large phone photos when they are uploaded.
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      transformations:
+        raster_image: { format: webp, quality: 82, width: 2000, height: 2000 }
+
+collections:
+  - name: website
+    label: Website
+    files:
+      - name: services
+        label: Services
+        file: content/services.json
+        format: json
+        fields:
+          - name: services
+            label: Services
+            label_singular: service
+            widget: list
+            collapsed: true
+            summary: "{{name}}"
+            hint: Drag to reorder. The enquiry form updates by itself.
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: visible, label: Show on the website, widget: boolean, default: true, required: false }
+              - name: kind
+                label: Type
+                widget: select
+                default: room
+                options:
+                  - { label: Room (shown in the floor plan), value: room }
+                  - { label: Trade (shown in the list), value: trade }
+                  - { label: Enquiry form only, value: form }
+              - name: size
+                label: Size in the floor plan
+                widget: select
+                default: medium
+                options:
+                  - { label: Small, value: small }
+                  - { label: Medium, value: medium }
+                  - { label: Large, value: large }
+              - { name: photo, label: Photo, widget: image, required: false }
+              - { name: photo_description, label: Photo description, widget: string, required: false, hint: Read aloud to blind visitors. }
+              - { name: summary, label: Short line, widget: string, required: false }
+              - { name: details, label: Full description, widget: text, required: false, hint: Shown when a visitor opens the service. }
+              - { name: includes, label: What is included, label_singular: item, widget: list, required: false, field: { name: item, label: Item, widget: string } }
+
+      - name: gallery
+        label: Photo gallery
+        file: content/gallery.json
+        format: json
+        fields:
+          - name: photos
+            label: Photos
+            label_singular: photo
+            widget: list
+            collapsed: true
+            summary: "{{caption}}"
+            hint: Drag to reorder.
+            fields:
+              - { name: photo, label: Photo, widget: image }
+              - { name: caption, label: Caption, widget: string, required: false }
+              - { name: photo_description, label: Photo description, widget: string, required: false, hint: Read aloud to blind visitors. }
+
+      - name: page
+        label: Page sections
+        file: content/page.json
+        format: json
+        fields:
+          - name: sections
+            label: Sections
+            label_singular: section
+            widget: list
+            collapsed: true
+            typeKey: type
+            hint: Drag to reorder, add new sections, or turn one off without deleting it.
+            types:
+              - name: hero
+                label: Opening headline
+                widget: object
+                summary: "Opening headline: {{heading}}"
+                fields:
+                  - &visible { name: visible, label: Show on the website, widget: boolean, default: true, required: false }
+                  - { name: heading, label: Headline, widget: string }
+                  - &text { name: text, label: Text, widget: text, required: false }
+                  - { name: button_label, label: Button text, widget: string, required: false }
+                  - { name: photo, label: Large photo, widget: image, required: false }
+                  - &alt { name: photo_description, label: Photo description, widget: string, required: false }
+              - name: services
+                label: Services
+                widget: object
+                summary: "Services: {{menu_label}}"
+                fields:
+                  - *visible
+                  - &menu { name: menu_label, label: Name in the menu, widget: string, required: false, hint: Leave empty to keep it out of the menu. }
+                  - &heading { name: heading, label: Heading, widget: string, required: false }
+                  - *text
+                  - name: show
+                    label: Which services
+                    widget: select
+                    default: all
+                    options:
+                      - { label: All, value: all }
+                      - { label: Rooms, value: room }
+                      - { label: Trades, value: trade }
+                  - name: layout
+                    label: Layout
+                    widget: select
+                    default: plan
+                    options:
+                      - { label: Floor plan, value: plan }
+                      - { label: List, value: list }
+              - name: offers
+                label: Ways to work with us
+                widget: object
+                summary: "Ways to work with us: {{heading}}"
+                fields:
+                  - *visible
+                  - *menu
+                  - *heading
+                  - *text
+                  - name: items
+                    label: Options
+                    label_singular: option
+                    widget: list
+                    summary: "{{title}}"
+                    fields:
+                      - { name: title, label: Title, widget: string }
+                      - *text
+                      - name: prices
+                        label: Price lines
+                        label_singular: price line
+                        widget: list
+                        required: false
+                        summary: "{{label}}: {{price}}"
+                        fields:
+                          - { name: label, label: What it is for, widget: string }
+                          - { name: price, label: Price, widget: string }
+                      - { name: button_label, label: Button text, widget: string, required: false }
+                      - { name: button_link, label: Button link, widget: string, required: false, hint: Leave empty to go to the enquiry form. }
+                      - { name: form_choice, label: Service to tick in the form, widget: string, required: false, hint: Type the name exactly as it is on the Services screen. }
+              - name: gallery
+                label: Photo gallery
+                widget: object
+                summary: "Photo gallery: {{heading}}"
+                fields: [*visible, *menu, *heading, *text]
+              - name: text_photo
+                label: Text with a photo
+                widget: object
+                summary: "Text with a photo: {{heading}}"
+                fields:
+                  - *visible
+                  - *menu
+                  - *heading
+                  - *text
+                  - { name: photo, label: Photo, widget: image, required: false }
+                  - *alt
+                  - name: photo_side
+                    label: Photo side
+                    widget: select
+                    default: right
+                    options:
+                      - { label: Right, value: right }
+                      - { label: Left, value: left }
+                  - { name: button_label, label: Button text, widget: string, required: false }
+                  - { name: button_link, label: Button link, widget: string, required: false, hint: Leave empty to go to the enquiry form. }
+              - name: steps
+                label: Steps
+                widget: object
+                summary: "Steps: {{heading}}"
+                fields:
+                  - *visible
+                  - *menu
+                  - *heading
+                  - *text
+                  - name: items
+                    label: Steps
+                    label_singular: step
+                    widget: list
+                    summary: "{{title}}"
+                    fields:
+                      - { name: title, label: Title, widget: string }
+                      - *text
+              - name: reviews
+                label: Customer reviews
+                widget: object
+                summary: "Customer reviews: {{heading}}"
+                fields:
+                  - *visible
+                  - *menu
+                  - *heading
+                  - *text
+                  - name: items
+                    label: Reviews
+                    label_singular: review
+                    widget: list
+                    summary: "{{name}}"
+                    fields:
+                      - { name: quote, label: Review, widget: text }
+                      - { name: name, label: Customer name, widget: string }
+                      - { name: detail, label: Job or area, widget: string, required: false }
+              - name: faq
+                label: Questions and answers
+                widget: object
+                summary: "Questions and answers: {{heading}}"
+                fields:
+                  - *visible
+                  - *menu
+                  - *heading
+                  - *text
+                  - name: items
+                    label: Questions
+                    label_singular: question
+                    widget: list
+                    summary: "{{question}}"
+                    fields:
+                      - { name: question, label: Question, widget: string }
+                      - { name: answer, label: Answer, widget: text }
+              - name: contact
+                label: Enquiry form
+                widget: object
+                summary: "Enquiry form: {{heading}}"
+                fields:
+                  - *visible
+                  - *menu
+                  - { name: heading, label: Heading, widget: string }
+                  - *text
+                  - { name: button_label, label: Button text, widget: string, default: Send enquiry }
+                  - { name: success_heading, label: Heading after sending, widget: string }
+                  - { name: success_text, label: Text after sending, widget: text, required: false }
+                  - { name: message_label, label: Description box label, widget: string, required: false, hint: Leave empty to remove the box. }
+                  - { name: message_limit, label: Description box character limit, widget: number, value_type: int, min: 1, default: 500, required: false }
+                  - name: extra_questions
+                    label: Extra questions
+                    label_singular: question
+                    widget: list
+                    required: false
+                    summary: "{{label}}"
+                    hint: Name, phone, email and services are always asked.
+                    fields:
+                      - { name: label, label: Question, widget: string }
+                      - name: kind
+                        label: Answer type
+                        widget: select
+                        default: short
+                        options:
+                          - { label: Short text, value: short }
+                          - { label: Long text, value: long }
+                          - { label: Pick from a list, value: choice }
+                          - { label: Date, value: date }
+                      - { name: choices, label: Choices, label_singular: choice, widget: list, required: false, hint: Only for "Pick from a list"., field: { name: choice, label: Choice, widget: string } }
+                      - { name: required, label: Must be answered, widget: boolean, default: false, required: false }
+
+      - name: settings
+        label: Company details and colours
+        file: content/settings.json
+        format: json
+        fields:
+          - { name: company_name, label: Company name, widget: string }
+          - { name: logo, label: Logo, widget: image, required: false, hint: The company name is shown if there is no logo. }
+          - { name: phone, label: Phone, widget: string, required: false }
+          - { name: email, label: Email, widget: string, required: false }
+          - { name: address, label: Address, widget: text, required: false }
+          - { name: service_area, label: Areas covered, widget: text, required: false }
+          - { name: hours, label: Opening hours, widget: text, required: false }
+          - name: social
+            label: Social media links
+            label_singular: link
+            widget: list
+            required: false
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: Name, widget: string, hint: "For example: Instagram" }
+              - { name: url, label: Web address, widget: string }
+          - { name: announcement, label: Announcement bar, widget: string, required: false, hint: Shown at the very top. Leave empty to hide it. }
+          - { name: header_button, label: Button in the header, widget: string, required: false }
+          - name: colours
+            label: Colours
+            widget: object
+            fields:
+              - { name: background, label: Background, widget: color }
+              - { name: text, label: Text and floor plan walls, widget: color }
+              - { name: tape, label: Room labels and form background, widget: color }
+              - { name: button, label: Buttons, widget: color }
+          - name: seo
+            label: Google and social sharing
+            widget: object
+            fields:
+              - { name: title, label: Page title, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: share_image, label: Sharing photo, widget: image, required: false }

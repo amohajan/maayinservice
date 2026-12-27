@@ -1,0 +1,23 @@
+{
+  "company_name": "Maayin Home Improvement Services",
+  "logo": "",
+  "phone": "",
+  "email": "",
+  "address": "",
+  "service_area": "",
+  "hours": "",
+  "social": [],
+  "announcement": "",
+  "header_button": "Send an enquiry",
+  "colours": {
+    "background": "#F7F9FA",
+    "text": "#20272B",
+    "tape": "#76AEE8",
+    "button": "#174E96"
+  },
+  "seo": {
+    "title": "Maayin Home Improvement Services | Complete home remodelling",
+    "description": "Kitchen, bathroom, bedroom, living room, dining room, patio and basement remodelling, plus plumbing, electrical, painting and drywall.",
+    "share_image": ""
+  }
+}

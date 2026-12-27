@@ -1,0 +1,6 @@
+{
+  "name": "maayin-home-improvement-services",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" }
+}

@@ -1,1 +1,54 @@
-# maayinservice
+# Maayin Home Improvement Services
+
+A one-page website with a private editor at `/admin`. Every save in the editor goes to GitHub, and Netlify rebuilds the site by itself, usually within a minute or two.
+
+## Put it online
+
+### 1. GitHub
+1. Create a new repository, for example `maayin-website`.
+2. Choose **uploading an existing file** and drag in everything inside this folder (the contents, not the folder itself).
+3. Commit to the `main` branch.
+
+### 2. Netlify
+1. Choose **Add new project**, then **Import an existing project**, then GitHub, and pick the repository.
+2. Deploy. The settings are already in `netlify.toml`.
+
+### 3. Turn on the enquiry form
+1. In Netlify, open **Forms** and select **Enable form detection**.
+2. Open **Deploys** and trigger a new deploy, so Netlify finds the form.
+3. Open **Forms > Submission notifications** and add an email notification with the address that should get enquiries.
+   - If the address is not a member of your Netlify team, Netlify emails it a confirmation link. Nothing is forwarded until someone selects **Confirm** in that email.
+   - Replying to a notification goes straight to the customer.
+   - Every enquiry is also kept on the **Forms** page in Netlify.
+4. Send yourself a test enquiry from the live site.
+
+### 4. Turn on the editor login
+1. In GitHub, open **Settings > Developer settings > OAuth Apps** and register a new application.
+   - Homepage URL: your website address
+   - Authorization callback URL: `https://api.netlify.com/auth/done`
+2. Copy the Client ID and create a Client Secret.
+3. In Netlify, open **Project configuration > Security > OAuth**, select **Install provider**, choose GitHub, and paste both in.
+4. Go to `your-site-address/admin` and sign in with GitHub.
+
+Each person who edits the site needs a free GitHub account, added to the repository under **Settings > Collaborators**.
+
+## What you can change in /admin
+
+| Screen | What it does |
+| --- | --- |
+| Services | Add, remove, hide and reorder services, with photos and descriptions. The form updates by itself. |
+| Photo gallery | Upload, caption and reorder photos. |
+| Page sections | Reorder, add or hide parts of the page. About, How it works, Reviews and Questions are ready but hidden. |
+| Company details and colours | Phone, email, address, hours, logo, social links, announcement bar, colours and Google description. |
+
+The two service options (Home improvement and Interior consultation) are under **Page sections > Ways to work with us**, including the prices.
+
+The label and character limit of the description box are under **Page sections > Enquiry form**. To ask customers something else in the form, open **Page sections > Enquiry form > Extra questions**.
+
+## Photos
+
+The starter photos are stock photos from Unsplash (https://unsplash.com/license), loaded from Unsplash's servers. Replace them with photos of your own work when you can. Please do not copy photos from Google Images: most belong to someone, and owners do send bills.
+
+## For developers
+
+`node build.mjs` turns `content/*.json` and `static/` into `dist/`. It needs Node 18 or newer and has no packages to install. The editor is Sveltia CMS, set up in `static/admin/config.yml`. The fonts, Schibsted Grotesk and Shantell Sans, are free under the SIL Open Font License.

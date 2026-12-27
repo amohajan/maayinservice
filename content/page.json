@@ -1,0 +1,143 @@
+{
+  "sections": [
+    {
+      "type": "hero",
+      "visible": true,
+      "heading": "Your whole home, remodelled by one company.",
+      "text": "Every room, inside and out, plus the plumbing, electrical, painting and drywall that go with it.",
+      "button_label": "Send an enquiry"
+    },
+    {
+      "type": "services",
+      "visible": true,
+      "menu_label": "Rooms",
+      "heading": "",
+      "text": "Choose a room to see what we do there.",
+      "show": "room",
+      "layout": "plan"
+    },
+    {
+      "type": "offers",
+      "visible": true,
+      "menu_label": "Services",
+      "heading": "Two ways we can help",
+      "text": "",
+      "items": [
+        {
+          "title": "Home improvement",
+          "text": "Remodelling, repairs and finishing for any room, inside or out, including plumbing, electrical, painting and drywall.",
+          "prices": [],
+          "button_label": "See the rooms",
+          "button_link": "#rooms",
+          "form_choice": ""
+        },
+        {
+          "title": "Interior consultation",
+          "text": "Help with design and measurements before any work begins.",
+          "prices": [
+            {
+              "label": "Online, first 30 minutes",
+              "price": "Free"
+            },
+            {
+              "label": "In person",
+              "price": "Fee applies"
+            }
+          ],
+          "button_label": "Request a consultation",
+          "button_link": "",
+          "form_choice": "Interior consultation"
+        }
+      ]
+    },
+    {
+      "type": "services",
+      "visible": true,
+      "menu_label": "Trades",
+      "heading": "The work behind the walls",
+      "text": "Book any of these as part of a remodel or as a single job.",
+      "show": "trade",
+      "layout": "list"
+    },
+    {
+      "type": "gallery",
+      "visible": true,
+      "menu_label": "Ideas",
+      "heading": "Ideas for your home",
+      "text": "A few looks to start the conversation. Tell us which ones you like."
+    },
+    {
+      "type": "steps",
+      "visible": false,
+      "menu_label": "",
+      "heading": "How it works",
+      "text": "",
+      "items": [
+        {
+          "title": "Send an enquiry",
+          "text": "Tell us which rooms or jobs you have in mind."
+        },
+        {
+          "title": "Talk it through",
+          "text": "We go over what you want and look at the space."
+        },
+        {
+          "title": "Get your quote",
+          "text": "You get a price before any work starts."
+        }
+      ]
+    },
+    {
+      "type": "text_photo",
+      "visible": false,
+      "menu_label": "About",
+      "heading": "About Maayin",
+      "text": "Write a few lines about the company here: who runs it, where you work and what you care about.",
+      "photo": "https://images.unsplash.com/photo-1618832515490-e181c4794a45?auto=format&fit=crop&q=75",
+      "photo_description": "Kitchen being renovated, with cabinets covered for protection",
+      "photo_side": "right",
+      "button_label": "",
+      "button_link": ""
+    },
+    {
+      "type": "reviews",
+      "visible": false,
+      "menu_label": "Reviews",
+      "heading": "What customers say",
+      "text": "",
+      "items": [
+        {
+          "quote": "Paste a real customer review here.",
+          "name": "Customer name",
+          "detail": "Kitchen remodel"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "visible": false,
+      "menu_label": "Questions",
+      "heading": "Common questions",
+      "text": "",
+      "items": [
+        {
+          "question": "Which areas do you cover?",
+          "answer": "Write your answer here."
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "visible": true,
+      "menu_label": "Contact",
+      "heading": "Tell us what you need done",
+      "text": "Pick the services you want and leave your details. We will get back to you.",
+      "button_label": "Send enquiry",
+      "success_heading": "Enquiry sent",
+      "success_text": "Thank you. We have your details and will be in touch.",
+      "message_label": "Describe what you want",
+      "message_limit": 500,
+      "extra_questions": []
+    }
+  ]
+}
