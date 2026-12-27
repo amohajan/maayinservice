@@ -88,6 +88,7 @@ collections:
         file: content/home.json
         format: json
         fields:
+          - &brand_name { name: brand_name, label: Name beside the logo, widget: string }
           - &seo_title { name: seo_title, label: Title in Google and the browser tab, widget: string }
           - &seo_description { name: seo_description, label: Description in Google, widget: text }
           - name: sections
@@ -126,6 +127,7 @@ collections:
         file: content/improvement.json
         format: json
         fields:
+          - *brand_name
           - &menu_name { name: menu_name, label: Page name in the menu, widget: string }
           - *seo_title
           - *seo_description
@@ -312,6 +314,7 @@ collections:
         file: content/interior.json
         format: json
         fields:
+          - *brand_name
           - *menu_name
           - *seo_title
           - *seo_description
@@ -322,7 +325,7 @@ collections:
         file: content/settings.json
         format: json
         fields:
-          - { name: company_name, label: Company name, widget: string }
+          - { name: company_name, label: Company name, widget: string, hint: Used for Google. Each page has its own name beside the logo. }
           - { name: logo, label: Logo, widget: image, required: false, hint: Shown beside the company name. }
           - { name: show_name, label: Show the company name beside the logo, widget: boolean, default: true, required: false }
           - { name: phone, label: Phone, widget: string, required: false }

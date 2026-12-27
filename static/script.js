@@ -67,9 +67,56 @@ if (form) {
     count.textContent = `${left} ${left === 1 ? 'character' : 'characters'} left`;
   });
 
+  // Phone: a real US number has 10 digits, and neither the area code nor the
+  // next three digits can start with 0 or 1. A leading +1 is fine.
+  const usDigits = (value) => {
+    if (/[^\d+().\-\s]/.test(value)) return '';
+    const digits = value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+    return /^[2-9]\d{2}[2-9]\d{6}$/.test(digits) && !/^(\d)\1+$/.test(digits) ? digits : '';
+  };
+  const validEmail = (value) =>
+    value.length <= 254 &&
+    /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}$/i.test(value);
+  const checks = {
+    name: (v) => (v ? '' : 'Enter your name.'),
+    phone: (v) => (!v ? 'Enter your phone number.' : usDigits(v) ? '' : 'Enter a valid 10-digit US phone number, such as (215) 555-0123.'),
+    email: (v) => (!v ? 'Enter your email address.' : validEmail(v) ? '' : 'Enter a valid email address, such as name@example.com.'),
+  };
+  const check = (id) => {
+    const input = document.getElementById(id);
+    const error = document.getElementById(`${id}-error`);
+    input.value = input.value.trim();
+    const message = checks[id](input.value);
+    error.textContent = message;
+    error.hidden = !message;
+    if (message) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+    if (id === 'phone' && !message) input.value = usDigits(input.value).replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+    return !message;
+  };
+  form.noValidate = true; // the messages above replace the browser's own
+  for (const id of Object.keys(checks)) {
+    const input = document.getElementById(id);
+    input.addEventListener('blur', () => input.value && check(id));
+    input.addEventListener('input', () => {
+      if (input.hasAttribute('aria-invalid') && !checks[id](input.value.trim())) {
+        input.removeAttribute('aria-invalid');
+        document.getElementById(`${id}-error`).hidden = true;
+      }
+    });
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     formError.hidden = true;
+    const failed = Object.keys(checks).filter((id) => !check(id));
+    if (failed.length) {
+      const first = document.getElementById(failed[0]);
+      first.focus({ preventScroll: true });
+      first.scrollIntoView({ block: 'center' });
+      return;
+    }
+    if (!form.reportValidity()) return;
     if (boxes.length && !boxes.some((b) => b.checked)) {
       servicesError.hidden = false;
       boxes[0].focus();

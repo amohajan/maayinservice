@@ -1,4 +1,4 @@
-# Maayin Home Improvement Services
+# Maayin Service
 
 A website with a private editor at `/admin`. It has three pages:
 
@@ -44,7 +44,7 @@ Each person who edits the site needs a free GitHub account, added to the reposit
 | --- | --- |
 | Services | Add, remove, hide and reorder services, and choose which page each one is on. The forms update by themselves. |
 | Photo gallery | Upload, caption and reorder photos, and choose which page they are on. |
-| Main page | The question, and the text and photo of the two choices. |
+| Main page | The name beside the logo, the question, and the text and photo of the two choices. |
 | Home improvement page, Home interior page | Reorder, add or hide parts of each page. About, How it works, Reviews and Questions are ready but hidden. |
 | Company details and colors | Phone, email, address, hours, Pennsylvania contractor registration number, logo, social links, announcement bar, colors and Google description. |
 
@@ -57,6 +57,10 @@ Each page has its own form. In Netlify they are called `enquiry` (home improveme
 ## Photos
 
 The starter photos are stock photos from Unsplash (https://unsplash.com/license), loaded from Unsplash's servers. Replace them with photos of your own work when you can. Please do not copy photos from Google Images: most belong to someone, and owners do send bills.
+
+## Logo
+
+The logo is `static/uploads/maayin-logo.svg`. To replace it, upload another file under **Company details and colors**.
 
 ## For developers
 

@@ -272,10 +272,10 @@ const render = {
         <input type="hidden" name="subject" value="${esc(s.email_subject || 'New website enquiry')}">
         <input type="hidden" name="services">
         <p hidden><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
-        <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="error" id="name-error" hidden></p></div>
         <div class="pair">
-          <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
-          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(215) 555-0123" required aria-describedby="phone-error" pattern="[0-9+().\\-\\s]{10,20}" title="A 10-digit US phone number"><p class="error" id="phone-error" hidden></p></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="email-error" pattern="[^\\s@]+@[^\\s@]+\\.[A-Za-z]{2,}" title="An email address such as name@example.com"><p class="error" id="email-error" hidden></p></div>
         </div>
         <fieldset aria-describedby="services-error">
           <legend>Services required</legend>
@@ -346,7 +346,7 @@ const business = {
   sameAs: social.length ? social.map((x) => link(x.url)) : undefined,
 };
 
-const page = ({ title, body, home }) => `<!DOCTYPE html>
+const page = ({ title, body, home, brand = name }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -363,7 +363,7 @@ ${when(shareImage, `<meta property="og:image" content="${esc(absolute(shareImage
     : '<meta name="robots" content="noindex">'
 }
 <meta name="theme-color" content="${colours.top}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${esc(settings.logo || '/favicon.svg')}">
 <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>${theme}</style>
 <link rel="stylesheet" href="/style.css">
@@ -372,7 +372,7 @@ ${when(shareImage, `<meta property="og:image" content="${esc(absolute(shareImage
 <a class="skip" href="#main">Skip to content</a>
 ${when(settings.announcement, `<p class="announcement">${esc(settings.announcement)}</p>`)}
 <header class="site-header"><div class="wrap header-row">
-  <a class="brand" href="/">${when(settings.logo, `<img src="${esc(settings.logo)}" alt="${settings.show_name === false ? esc(name) : ''}">`)}${when(!settings.logo || settings.show_name !== false, `<span>${esc(name)}</span>`)}</a>
+  <a class="brand" href="/">${when(settings.logo, `<img src="${esc(settings.logo)}" alt="${settings.show_name === false ? esc(brand) : ''}">`)}${when(!settings.logo || settings.show_name !== false, `<span>${esc(brand)}</span>`)}</a>
   ${when(
     home && current !== pages.home,
     `<nav aria-label="Main">${menu.map((s) => `<a href="#${s.id}">${esc(s.menu_label)}</a>`).join('')}${[pages.improvement, pages.interior]
@@ -387,7 +387,11 @@ ${when(settings.announcement, `<p class="announcement">${esc(settings.announceme
 </div></header>
 <main id="main">${body}</main>
 <footer class="wrap site-footer">
-  <p>&copy; ${new Date().getFullYear()} ${esc(name)}${when(settings.registration, `<br>Pennsylvania Home Improvement Contractor registration: ${esc(settings.registration)}`)}</p>
+  <p>&copy; ${new Date().getFullYear()} ${esc(brand)}${when(settings.registration, `<br>Pennsylvania Home Improvement Contractor registration: ${esc(settings.registration)}`)}</p>
+  ${when(
+    settings.phone || settings.email,
+    `<p class="footer-contact">${when(settings.phone, `<a href="${esc(telHref(settings.phone))}">${esc(settings.phone)}</a>`)}${when(settings.email, `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>`)}</p>`,
+  )}
   ${when(social.length, `<ul>${social.map((x) => `<li><a href="${esc(link(x.url))}" rel="noopener">${esc(x.name)}</a></li>`).join('')}</ul>`)}
 </footer>
 ${home && current !== pages.home ? `${dialogs()}<dialog class="photo-dialog" aria-label="Photo"><img alt=""><button class="close" type="button" data-close aria-label="Close">&times;</button></dialog><script src="/script.js" defer></script>` : ''}
@@ -410,7 +414,7 @@ for (const key of Object.keys(pages)) {
     })
     .join('');
   mkdirSync(`dist${current.url}`, { recursive: true });
-  writeFileSync(`dist${current.url}index.html`, page({ title: current.seo_title || name, body, home: true }));
+  writeFileSync(`dist${current.url}index.html`, page({ title: current.seo_title || name, body, home: true, brand: current.brand_name || name }));
   console.log(`Built ${current.url} with ${sections.length} sections, ${services.length} services and ${photos.length} photos.`);
 }
 

@@ -1,9 +1,9 @@
 {
-  "company_name": "Maayin Home Improvement Services",
-  "logo": "",
+  "company_name": "Maayin Service",
+  "logo": "/uploads/maayin-logo.svg",
   "show_name": true,
-  "phone": "",
-  "email": "",
+  "phone": "+1-215-353-1227",
+  "email": "maayin@maayinservice.com",
   "address": "",
   "service_area": "",
   "hours": "",

@@ -10,7 +10,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: linear-gradient(180deg, var(--page-top), var(--page-middle) 45%, var(--page-bottom) 88%); color: var(--ink); font: 400 1.0625rem/1.55 "Schibsted Grotesk", system-ui, sans-serif; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -33,11 +33,11 @@ h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
 
 /* Header */
 .announcement { max-width: none; margin: 0; padding: .55rem 1.25rem; background: var(--ink); color: var(--bg); text-align: center; }
-.site-header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--page-top) 86%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.header-row { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 2rem; padding-block: .8rem; }
+.site-header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.header-row { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 2rem; padding-block: .6rem; }
 .brand { display: flex; align-items: center; gap: .8rem; max-width: 20rem; margin-right: auto; font-weight: 750; font-size: 1.15rem; line-height: 1.15; letter-spacing: -0.015em; text-decoration: none; }
 .brand span { text-wrap: balance; }
-.brand img { height: 3.25rem; width: auto; max-width: 11rem; object-fit: contain; }
+.brand img { height: 4.5rem; width: auto; max-width: 11rem; object-fit: contain; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .site-header nav a, .header-actions > a:not(.button) { padding-block: .4rem; text-decoration: none; font-weight: 550; }
 .site-header nav a:hover, .header-actions > a:not(.button):hover { text-decoration: underline; text-underline-offset: .3em; }
@@ -88,6 +88,7 @@ main > section.hero + section.services-plan:not(.contact) { padding-top: .5rem; 
 .choice:hover .button { background: color-mix(in srgb, var(--button) 86%, black); }
 .choice:focus-visible { outline: 4px solid var(--tape); outline-offset: -4px; }
 .home { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.home .brand img { height: 6.5rem; }
 .home main { flex: 1; display: flex; }
 .home .site-footer { padding-block: .5rem 1.25rem; }
 @media (min-width: 761px) and (hover: hover) { .choice:hover { flex-grow: 1.18; } }
@@ -151,6 +152,9 @@ form { display: grid; gap: 1.4rem; }
 .field { display: grid; gap: .4rem; align-content: start; }
 label, legend { font-weight: 600; }
 input:not([type="checkbox"]), textarea, select { width: 100%; padding: .75rem .85rem; border: 1px solid #7B868C; border-radius: 3px; background: #fff; color: inherit; font: inherit; }
+input[aria-invalid] { border: 2px solid #A32015 !important; }
+.field .error { margin: 0; font-size: .95rem; line-height: 1.35; }
+input::placeholder { color: #6B767C; opacity: 1; }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 legend { padding: 0; margin-bottom: .6rem; }
 .choices { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -170,6 +174,7 @@ form .button { justify-self: start; }
 
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding-block: 2rem; }
 .site-footer p { margin: 0; }
+.footer-contact { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .site-footer ul { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
 
 /* Pop-ups */
@@ -201,13 +206,15 @@ dialog::backdrop { background: rgb(20 25 28 / .72); }
   .choice .tape { left: .9rem; top: .9rem; }
   .choice-text { padding: .9rem 1rem 1rem; font-size: 1.05rem; gap: .7rem; }
   .home .site-header { position: static; }
+  .home .brand { height: 5.6rem; }
+  .home .brand img { height: 5rem; }
   /* The menu row stays on screen; the name row scrolls away. */
   html { scroll-padding-top: 3.5rem; }
   .site-header { top: -4.5rem; }
   .header-row { gap: 0 .75rem; padding-block: 0; }
   .brand, .header-actions { height: 4.5rem; display: flex; align-items: center; }
   .brand { flex: 1 1 0; gap: .6rem; max-width: 14rem; font-size: .95rem; }
-  .brand img { height: 2.75rem; }
+  .brand img { height: 3.6rem; }
   .button.small { padding: .55rem .8rem; font-size: .95rem; }
   .header-actions > a:not(.button) { display: none; }
   .plan-row, .plan-row:first-child { display: grid; gap: var(--wall); height: auto; }
@@ -223,3 +230,4 @@ dialog::backdrop { background: rgb(20 25 28 / .72); }
 }
 @media (max-width: 480px) { .dialog-text ul.long { columns: 1; } .pair { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .choice { transition: none; } }
+@media (max-width: 1120px) { body:not(.home) .header-actions > a:not(.button) { display: none; } }
