@@ -6,6 +6,7 @@
   "address": "",
   "service_area": "",
   "hours": "",
+  "registration": "",
   "social": [],
   "announcement": "",
   "header_button": "Send an enquiry",
@@ -16,8 +17,8 @@
     "button": "#174E96"
   },
   "seo": {
-    "title": "Maayin Home Improvement Services | Complete home remodelling",
-    "description": "Kitchen, bathroom, bedroom, living room, dining room, patio and basement remodelling, plus plumbing, electrical, painting and drywall.",
+    "title": "Maayin Home Improvement Services | Remodeling, repairs and upkeep",
+    "description": "One company for your whole home: remodeling, interior finishes, plumbing, electrical, HVAC, roofing, siding, windows, yards, pools, waterproofing and handyman work.",
     "share_image": ""
   }
 }

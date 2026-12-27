@@ -10,7 +10,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 "Schibsted Grotesk", system-ui, sans-serif; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -33,7 +33,7 @@ h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
 
 /* Header */
 .announcement { max-width: none; margin: 0; padding: .55rem 1.25rem; background: var(--ink); color: var(--bg); text-align: center; }
-.site-header { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 2rem; padding-block: 1.1rem; }
+.site-header { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 2rem; padding-block: .9rem; position: sticky; top: 0; z-index: 5; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
 .brand { max-width: 15rem; margin-right: auto; font-weight: 750; font-size: 1.15rem; line-height: 1.15; letter-spacing: -0.015em; text-decoration: none; }
 .brand img { max-height: 56px; width: auto; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
@@ -50,28 +50,26 @@ h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
 
 /* Sections */
 main > section:not(.hero):not(.contact) { padding-block: clamp(3rem, 6.5vw, 6rem); }
-main > section.hero + section.services-plan:not(.contact) { padding-top: 0; }
+main > section.hero + section.services-plan:not(.contact) { padding-top: .5rem; }
 .intro { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .intro h2 + p { margin-top: .8rem; }
 .intro p { margin-bottom: 0; font-size: 1.1rem; color: var(--soft); }
-.services-plan .intro { margin-bottom: 1rem; }
+.services-plan .intro { margin-bottom: 1.25rem; }
 
 /* Floor plan of rooms: the dark gaps are the walls */
 .plan { display: grid; gap: var(--wall); padding: var(--wall); background: var(--ink); }
-.plan-row { display: flex; gap: var(--wall); height: clamp(13rem, 21vw, 18rem); }
-.plan-row:first-child { height: clamp(15rem, 27vw, 23rem); }
-.room { position: relative; flex: 1 1 0; min-width: 0; text-decoration: none; }
-.room-photo { position: absolute; inset: 0; overflow: hidden; background: color-mix(in srgb, var(--tape) 30%, var(--bg)); }
+.plan-row { display: flex; gap: var(--wall); height: clamp(17rem, 24vw, 21rem); }
+.plan-row:first-child { height: clamp(18rem, 28vw, 24.5rem); }
+.room { position: relative; display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; background: var(--bg); text-decoration: none; }
+.room-photo { flex: 1; min-height: 0; overflow: hidden; background: color-mix(in srgb, var(--tape) 30%, var(--bg)); }
 .room-photo img { width: 100%; height: 100%; object-fit: cover; }
 .room:hover .room-photo img { filter: brightness(1.08) saturate(1.08); }
 .room:focus-visible { outline: 4px solid var(--tape); outline-offset: -4px; z-index: 2; }
-.tape { position: absolute; left: 1rem; top: 1rem; max-width: calc(100% - 2rem); padding: .4rem 1.15rem .45rem; background: var(--tape); color: var(--on-tape); clip-path: var(--torn); font: 600 1.2rem/1.2 "Shantell Sans", "Schibsted Grotesk", sans-serif; rotate: -1.6deg; }
+.tape { position: absolute; left: 1rem; top: 1rem; max-width: calc(100% - 2rem); padding: .4rem 1.15rem .45rem; background: var(--tape); color: var(--on-tape); clip-path: var(--torn); font: 600 1.15rem/1.2 "Shantell Sans", "Schibsted Grotesk", sans-serif; rotate: -1.6deg; }
 .room:nth-child(even) .tape { rotate: 1.1deg; }
+.room-text { padding: .8rem 1rem .9rem; font-weight: 550; line-height: 1.35; }
+.room:hover .room-text { text-decoration: underline; text-underline-offset: .2em; }
 .room:hover .tape { text-decoration: underline; text-underline-offset: .2em; }
-/* Doorways between rooms */
-.room:not(:last-child)::after { content: ""; position: absolute; z-index: 1; right: calc(-1 * var(--wall)); bottom: 1.5rem; width: var(--wall); height: 4rem; background: var(--bg); }
-.room:not(:last-child)::before { content: ""; position: absolute; z-index: 1; right: 0; bottom: 1.5rem; width: 4rem; height: 4rem; border: solid var(--bg); border-width: 2px 0 3px 2px; border-left-color: transparent; border-top-left-radius: 100%; border-left-color: var(--bg); pointer-events: none; }
-
 /* Trades */
 .trades { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .trade { display: grid; grid-template-columns: 13rem 1fr; gap: 2rem; align-items: center; padding-block: 1rem; border-bottom: 1px solid var(--line); text-decoration: none; }
@@ -92,10 +90,10 @@ main > section.hero + section.services-plan:not(.contact) { padding-top: 0; }
 .offer .button { margin-top: auto; }
 
 /* Gallery */
-.gallery { columns: 3 17rem; column-gap: var(--wall); }
-.gallery figure { margin: 0 0 1.5rem; break-inside: avoid; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem var(--wall); }
+.gallery figure { margin: 0; }
 .gallery button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-.gallery img { width: 100%; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .gallery figcaption { margin-top: .5rem; color: var(--soft); }
 
 /* Optional sections */
@@ -162,7 +160,8 @@ dialog::backdrop { background: rgb(20 25 28 / .72); }
 .dialog-text { padding: 2.5rem 2rem 2rem; }
 .dialog-text h2 { margin-bottom: 1rem; padding-right: 2rem; }
 .dialog-text ul { margin: 0 0 1.75rem; padding-left: 1.2rem; }
-.dialog-text li { margin-bottom: .25rem; }
+.dialog-text ul.long { columns: 2; column-gap: 2rem; }
+.dialog-text li { break-inside: avoid; margin-bottom: .25rem; }
 .close { position: absolute; top: .5rem; right: .5rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 3px; background: var(--bg); color: var(--ink); font: 400 1.75rem/1 "Schibsted Grotesk", sans-serif; cursor: pointer; }
 .photo-dialog { max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem); overflow: hidden; }
 .photo-dialog img { max-width: calc(100vw - 2rem - 2 * var(--wall)); max-height: calc(100dvh - 2rem - 2 * var(--wall)); }
@@ -171,19 +170,20 @@ dialog::backdrop { background: rgb(20 25 28 / .72); }
   :root { --wall: 8px; }
   .hero, .contact-grid, .split { grid-template-columns: minmax(0, 1fr); }
   .split.photo-left .split-photo { order: 0; }
-  .site-header nav { order: 3; width: 100%; gap: .1rem .95rem; font-size: .98rem; }
-  .site-header { gap: .5rem .75rem; }
+  .site-header nav { order: 3; width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 0; border-top: 1px solid var(--line); overflow-x: auto; }
+  .site-header nav a { padding-block: .65rem; white-space: nowrap; }
+  /* The menu row stays on screen; the name row scrolls away. */
+  html { scroll-padding-top: 3.5rem; }
+  .site-header { gap: 0 .75rem; padding-block: 0; top: -4.5rem; }
+  .brand, .header-actions { height: 4.5rem; display: flex; align-items: center; }
   .brand { flex: 1 1 0; max-width: 11rem; font-size: 1rem; }
   .brand img { max-height: 44px; }
   .button.small { padding: .55rem .8rem; font-size: .95rem; }
   .header-actions > a:not(.button) { display: none; }
-  .plan { grid-template-columns: 1fr 1fr; }
-  .plan-row { display: contents; }
-  .room { height: 10.5rem; }
-  .plan-row:last-child .room:last-child { grid-column-end: -1; }
-  .plan.odd .plan-row:first-child .room:first-child { grid-column: 1 / -1; height: 14rem; }
-  .room::before, .room::after { display: none; }
-  .tape { left: .6rem; top: .6rem; max-width: calc(100% - 1.2rem); font-size: 1.05rem; padding-inline: .9rem; }
+  .plan-row, .plan-row:first-child { display: grid; gap: var(--wall); height: auto; }
+  .room { height: 13.5rem; }
+  .gallery { grid-template-columns: 1fr 1fr; gap: 1.25rem .6rem; }
+  .gallery figcaption { font-size: .95rem; line-height: 1.35; }
   .trade { grid-template-columns: 6.5rem 1fr; gap: 1rem; }
   .trade-photo { height: 5.5rem; }
   .trade-text { grid-template-columns: 1fr; }
@@ -191,5 +191,5 @@ dialog::backdrop { background: rgb(20 25 28 / .72); }
   .dialog-photo { min-height: 13rem; }
   .dialog-text { padding: 1.5rem 1.25rem; }
 }
-@media (max-width: 480px) { .pair { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .dialog-text ul.long { columns: 1; } .pair { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

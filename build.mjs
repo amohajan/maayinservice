@@ -105,15 +105,16 @@ const render = {
     if (!items.length) return '';
     const opener = (x) => `href="#${contactId ?? s.id}" data-open="${x.id}"`;
     const plan = () => `
-  <div class="plan${items.length % 2 ? ' odd' : ''}">
+  <div class="plan">
     ${planRows(items)
       .map(
         (row) => `<div class="plan-row">${row
           .map(
             (x) => `
       <a class="room" ${opener(x)} style="flex-grow:${WIDTH[x.size] ?? WIDTH.medium}">
-        <span class="room-photo">${when(x.photo, img(x.photo, '', { sizes: '(max-width: 760px) 50vw, 40vw', eager: true }))}</span>
+        <span class="room-photo">${when(x.photo, img(x.photo, '', { sizes: '(max-width: 760px) 100vw, 40vw', eager: true }))}</span>
         <span class="tape">${esc(x.name)}</span>
+        ${when(x.summary, `<span class="room-text">${esc(x.summary)}</span>`)}
       </a>`,
           )
           .join('')}</div>`,
@@ -210,6 +211,7 @@ const render = {
       settings.email && ['Email', `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>`],
       settings.address && ['Address', esc(settings.address).replace(/\n/g, '<br>')],
       settings.service_area && ['Areas covered', esc(settings.service_area).replace(/\n/g, '<br>')],
+      settings.registration && ['PA contractor registration', esc(settings.registration)],
       settings.hours && ['Hours', esc(settings.hours).replace(/\n/g, '<br>')],
     ].filter(Boolean);
     const limit = Number(s.message_limit) > 0 ? Math.floor(Number(s.message_limit)) : 500;
@@ -277,7 +279,7 @@ const dialogs = services
   <div class="dialog-text">
     <h2 id="${x.id}-title">${esc(x.name)}</h2>
     ${paragraphs(x.details || x.summary)}
-    ${when(x.includes?.length, `<ul>${(x.includes ?? []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`)}
+    ${when(x.includes?.length, `<ul${x.includes?.length > 6 ? ' class="long"' : ''}>${(x.includes ?? []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`)}
     ${when(contactId, `<a class="button" href="#${contactId}" data-pick="${x.id}">Add to enquiry</a>`)}
   </div>
   <button class="close" type="button" data-close aria-label="Close">&times;</button>
@@ -346,7 +348,7 @@ ${when(settings.announcement, `<p class="announcement">${esc(settings.announceme
 </header>
 <main id="main">${body}</main>
 <footer class="wrap site-footer">
-  <p>&copy; ${new Date().getFullYear()} ${esc(name)}</p>
+  <p>&copy; ${new Date().getFullYear()} ${esc(name)}${when(settings.registration, `<br>Pennsylvania Home Improvement Contractor registration: ${esc(settings.registration)}`)}</p>
   ${when(social.length, `<ul>${social.map((x) => `<li><a href="${esc(link(x.url))}" rel="noopener">${esc(x.name)}</a></li>`).join('')}</ul>`)}
 </footer>
 ${home ? `${dialogs}<dialog class="photo-dialog" aria-label="Photo"><img alt=""><button class="close" type="button" data-close aria-label="Close">&times;</button></dialog><script src="/script.js" defer></script>` : ''}

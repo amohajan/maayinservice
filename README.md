@@ -39,7 +39,7 @@ Each person who edits the site needs a free GitHub account, added to the reposit
 | Services | Add, remove, hide and reorder services, with photos and descriptions. The form updates by itself. |
 | Photo gallery | Upload, caption and reorder photos. |
 | Page sections | Reorder, add or hide parts of the page. About, How it works, Reviews and Questions are ready but hidden. |
-| Company details and colours | Phone, email, address, hours, logo, social links, announcement bar, colours and Google description. |
+| Company details and colors | Phone, email, address, hours, Pennsylvania contractor registration number, logo, social links, announcement bar, colors and Google description. |
 
 The two service options (Home improvement and Interior consultation) are under **Page sections > Ways to work with us**, including the prices.
 

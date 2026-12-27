@@ -1,197 +1,129 @@
 {
   "services": [
     {
-      "name": "Kitchen",
+      "name": "Remodeling and additions",
       "visible": true,
-      "kind": "room",
+      "kind": "category",
       "size": "large",
       "photo": "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&q=75",
       "photo_description": "White and oak kitchen with a stone island and four stools",
-      "summary": "New layouts, cabinets, counters and lighting.",
-      "details": "From replacing tired cabinets to moving walls and starting again. We handle the plumbing, wiring and finishing too, so you deal with one company throughout.",
+      "summary": "Kitchens, bathrooms, basements and new space.",
+      "details": "Update one room, rework the whole house or add on to it.",
       "includes": [
-        "Cabinets and counters",
-        "Islands and new layouts",
-        "Sinks, taps and appliances",
-        "Splashbacks, tiling and flooring",
-        "Lighting and outlets"
+        "Kitchens, bathrooms and basements",
+        "Living rooms, bedrooms and dining rooms",
+        "Home additions",
+        "Conventional and post framing",
+        "Demolition",
+        "General home improvement"
       ]
     },
     {
-      "name": "Bathroom",
+      "name": "Interior finishes",
       "visible": true,
-      "kind": "room",
-      "size": "small",
-      "photo": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=75",
-      "photo_description": "Bathroom with a glass shower and double vanity",
-      "summary": "Showers, tubs, tiling and vanities.",
-      "details": "A full remodel or a focused update: a new shower, a better vanity, fresh tile or a layout that finally makes sense.",
-      "includes": [
-        "Showers and tubs",
-        "Vanities and storage",
-        "Wall and floor tiling",
-        "Toilets, taps and pipework",
-        "Lighting and ventilation"
-      ]
-    },
-    {
-      "name": "Living room",
-      "visible": true,
-      "kind": "room",
-      "size": "large",
-      "photo": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=75",
-      "photo_description": "Open living room with a grey sofa and timber wall",
-      "summary": "Walls, floors, lighting and built-ins.",
-      "details": "Open the room up, brighten it or give it storage that fits. We take care of the walls, floors, wiring and paint.",
-      "includes": [
-        "Flooring and trim",
-        "Feature walls and built-ins",
-        "Lighting and outlets",
-        "Drywall and paint"
-      ]
-    },
-    {
-      "name": "Bedroom",
-      "visible": true,
-      "kind": "room",
-      "size": "medium",
-      "photo": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&q=75",
-      "photo_description": "Dark-walled bedroom with a pale upholstered bed",
-      "summary": "Closets, flooring, paint and lighting.",
-      "details": "Make a bedroom quieter, better lit and easier to keep tidy, or turn a spare room into one.",
-      "includes": [
-        "Closets and storage",
-        "Flooring",
-        "Paint and wall finishes",
-        "Lighting and outlets"
-      ]
-    },
-    {
-      "name": "Dining room",
-      "visible": true,
-      "kind": "room",
-      "size": "medium",
-      "photo": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&q=75",
-      "photo_description": "Dining room with green velvet chairs and a round mirror",
-      "summary": "A room that suits the way you eat.",
-      "details": "Refresh a formal dining room or join it to the kitchen. We can change the walls, floor, lighting and finish.",
-      "includes": [
-        "Opening up to the kitchen",
-        "Flooring and trim",
-        "Light fittings",
-        "Paint and wall finishes"
-      ]
-    },
-    {
-      "name": "Basement",
-      "visible": true,
-      "kind": "room",
-      "size": "medium",
-      "photo": "https://images.unsplash.com/photo-1646592491963-07ff7e7c31f7?auto=format&fit=crop&q=75",
-      "photo_description": "Finished basement with a staircase, storage and a desk",
-      "summary": "Turn unused space into living space.",
-      "details": "A home office, playroom, guest room or family den. We take a basement from bare walls to a finished room.",
-      "includes": [
-        "Framing and drywall",
-        "Flooring and ceilings",
-        "Lighting, outlets and wiring",
-        "Basement bathrooms",
-        "Paint and finishing"
-      ]
-    },
-    {
-      "name": "Patio",
-      "visible": true,
-      "kind": "room",
-      "size": "medium",
-      "photo": "https://images.unsplash.com/photo-1613685302957-3a6fc45346ef?auto=format&fit=crop&q=75",
-      "photo_description": "Patio with timber seating, a rug and potted palms",
-      "summary": "Outdoor space you will actually use.",
-      "details": "Somewhere to eat, sit and have people over. Tell us how you want to use the space and we will plan around it.",
-      "includes": [
-        "Patio surfaces",
-        "Screens and fencing",
-        "Outdoor lighting and outlets",
-        "Repairs and refreshes"
-      ]
-    },
-    {
-      "name": "Plumbing",
-      "visible": true,
-      "kind": "trade",
-      "size": "medium",
-      "photo": "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&q=75",
-      "photo_description": "Chrome bath tap with cross handles",
-      "summary": "Taps, sinks, showers, toilets and pipework.",
-      "details": "Plumbing as part of a remodel or as a job on its own.",
-      "includes": [
-        "Taps, sinks and toilets",
-        "Showers and tubs",
-        "Pipework for new layouts",
-        "Leaks and repairs"
-      ]
-    },
-    {
-      "name": "Electrical",
-      "visible": true,
-      "kind": "trade",
-      "size": "medium",
-      "photo": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=75",
-      "photo_description": "Electrician in a yellow hard hat working on a wall unit",
-      "summary": "Lighting, outlets, switches and wiring.",
-      "details": "Electrical work as part of a remodel or as a job on its own.",
-      "includes": [
-        "Light fittings",
-        "Outlets and switches",
-        "Wiring for new layouts",
-        "Fault finding and repairs"
-      ]
-    },
-    {
-      "name": "Painting",
-      "visible": true,
-      "kind": "trade",
-      "size": "medium",
-      "photo": "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&q=75",
-      "photo_description": "Paint roller applying blue paint to a white wall",
-      "summary": "Walls, ceilings, trim and doors.",
-      "details": "One room or the whole house, with the surfaces prepared properly first.",
-      "includes": [
-        "Walls and ceilings",
-        "Trim and doors",
-        "Surface preparation",
-        "Touch-ups"
-      ]
-    },
-    {
-      "name": "Drywall",
-      "visible": true,
-      "kind": "trade",
+      "kind": "category",
       "size": "medium",
       "photo": "https://images.unsplash.com/photo-1768839725085-829e6ac7ac26?auto=format&fit=crop&q=75",
       "photo_description": "Hands holding a taping knife loaded with joint compound",
-      "summary": "New walls, patching, taping and finishing.",
-      "details": "From a single hole to a whole new layout, finished smooth and ready to paint.",
+      "summary": "Drywall, paint, floors, countertops and carpentry.",
+      "details": "The surfaces you see and touch every day, repaired or replaced.",
       "includes": [
-        "New walls and ceilings",
-        "Holes, cracks and water damage",
-        "Taping and finishing"
+        "Drywall and plaster",
+        "Painting and staining",
+        "Hardwood, tile and other flooring",
+        "Carpet installation",
+        "Countertops",
+        "Carpentry and trim"
       ]
     },
     {
-      "name": "Something else",
+      "name": "Plumbing, electrical and HVAC",
       "visible": true,
-      "kind": "trade",
+      "kind": "category",
+      "size": "large",
+      "photo": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=75",
+      "photo_description": "Electrician in a yellow hard hat working on a wall unit",
+      "summary": "Water, power, heating, cooling and alarms.",
+      "details": "The systems that keep your home running, as part of a remodel or as a single job.",
+      "includes": [
+        "Plumbing",
+        "Electrical",
+        "Heating, ventilation and air conditioning",
+        "Water conditioning",
+        "Security and fire alarm systems"
+      ]
+    },
+    {
+      "name": "Roofing, siding and windows",
+      "visible": true,
+      "kind": "category",
+      "size": "medium",
+      "photo": "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&q=75",
+      "photo_description": "Shingled house with a wraparound porch and green lawn",
+      "summary": "Roofs, walls, windows and doors.",
+      "details": "Everything on the outside of the house that keeps the weather out.",
+      "includes": [
+        "Roofing",
+        "Siding",
+        "Stucco",
+        "Brick and stone masonry",
+        "Windows and glazing",
+        "Doors"
+      ]
+    },
+    {
+      "name": "Yard, patio and pool",
+      "visible": true,
+      "kind": "category",
+      "size": "medium",
+      "photo": "https://images.unsplash.com/photo-1613685302957-3a6fc45346ef?auto=format&fit=crop&q=75",
+      "photo_description": "Patio with timber seating, a rug and potted palms",
+      "summary": "Decks, fences, paving, planting and pools.",
+      "details": "Outdoor space to use and enjoy, from the ground up.",
+      "includes": [
+        "Decks, patios and porches",
+        "Fencing",
+        "Landscaping and hardscaping",
+        "Lawn and garden care",
+        "Tree services",
+        "Above-ground and in-ground pools",
+        "Concrete",
+        "Asphalt paving",
+        "Excavation"
+      ]
+    },
+    {
+      "name": "Insulation and waterproofing",
+      "visible": true,
+      "kind": "category",
+      "size": "medium",
+      "photo": "https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?auto=format&fit=crop&q=75",
+      "photo_description": "Worker crouching beside pink insulation between wall studs",
+      "summary": "Keep out water, drafts, pests and radon.",
+      "details": "Protect the house and the people in it, or put things right after damage.",
+      "includes": [
+        "Insulation",
+        "Waterproofing",
+        "Remediation and restoration",
+        "Radon and carbon monoxide services",
+        "Extermination"
+      ]
+    },
+    {
+      "name": "Handyman and cleaning",
+      "visible": true,
+      "kind": "category",
       "size": "medium",
       "photo": "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=75",
       "photo_description": "Cordless drill on a dusty wooden floor",
-      "summary": "If it is part of your home, ask us.",
-      "details": "Floors, doors, shelves, repairs and odd jobs. If you do not see it listed, describe it and we will tell you whether we can help.",
+      "summary": "Small repairs, locks, cleaning and washing.",
+      "details": "The smaller jobs that keep a home in good shape.",
       "includes": [
-        "Flooring",
-        "Doors and trim",
-        "Shelving and storage",
-        "General repairs"
+        "Handyman services",
+        "Cleaning and janitorial services",
+        "Pressure washing",
+        "Locksmith",
+        "Third-party referrals"
       ]
     },
     {
@@ -202,6 +134,17 @@
       "photo": "",
       "photo_description": "",
       "summary": "Design and measurements.",
+      "details": "",
+      "includes": []
+    },
+    {
+      "name": "Not sure yet",
+      "visible": true,
+      "kind": "form",
+      "size": "medium",
+      "photo": "",
+      "photo_description": "",
+      "summary": "",
       "details": "",
       "includes": []
     }
