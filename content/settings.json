@@ -1,6 +1,7 @@
 {
   "company_name": "Maayin Home Improvement Services",
   "logo": "",
+  "show_name": true,
   "phone": "",
   "email": "",
   "address": "",
@@ -11,14 +12,15 @@
   "announcement": "",
   "header_button": "Send an enquiry",
   "colours": {
-    "background": "#F7F9FA",
+    "background_top": "#DBE8F1",
+    "background_middle": "#E2ECE1",
+    "background_bottom": "#F3EADC",
+    "background": "#FDFEFE",
     "text": "#20272B",
     "tape": "#76AEE8",
     "button": "#174E96"
   },
   "seo": {
-    "title": "Maayin Home Improvement Services | Remodeling, repairs and upkeep",
-    "description": "One company for your whole home: remodeling, interior finishes, plumbing, electrical, HVAC, roofing, siding, windows, yards, pools, waterproofing and handyman work.",
     "share_image": ""
   }
 }

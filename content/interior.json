@@ -1,0 +1,148 @@
+{
+  "menu_name": "Home interior",
+  "seo_title": "Home interior design and measurements | Maayin Home Improvement Services",
+  "seo_description": "Interior design, room measurements, layouts, colors, furniture and decorating. Your first 30 minutes online are free.",
+  "sections": [
+    {
+      "type": "hero",
+      "visible": true,
+      "heading": "Interiors planned to fit your home.",
+      "text": "We measure your rooms, plan the layout and help you choose colors, furniture and finishes. Your first 30 minutes online are free.",
+      "button_label": "Request a consultation"
+    },
+    {
+      "type": "services",
+      "visible": true,
+      "menu_label": "Services",
+      "heading": "What we help with",
+      "text": "Choose a service to see everything it includes.",
+      "layout": "plan"
+    },
+    {
+      "type": "offers",
+      "visible": true,
+      "menu_label": "",
+      "heading": "Two ways to meet",
+      "text": "",
+      "items": [
+        {
+          "title": "Online",
+          "text": "Show us the room on a call and talk through what you have in mind.",
+          "prices": [
+            {
+              "label": "First 30 minutes",
+              "price": "Free"
+            }
+          ],
+          "button_label": "Request an online consultation",
+          "button_link": "",
+          "form_choice": "Online (first 30 minutes free)"
+        },
+        {
+          "title": "In person",
+          "text": "We visit your home, measure the space and discuss the design with you.",
+          "prices": [
+            {
+              "label": "Home visit",
+              "price": "Fee applies"
+            }
+          ],
+          "button_label": "Request a home visit",
+          "button_link": "",
+          "form_choice": "In person (fee applies)"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "visible": true,
+      "menu_label": "Ideas",
+      "heading": "Ideas for your interior",
+      "text": "Looks to start the conversation. Select a photo to enlarge it."
+    },
+    {
+      "type": "steps",
+      "visible": false,
+      "menu_label": "",
+      "heading": "How it works",
+      "text": "",
+      "items": [
+        {
+          "title": "Send an enquiry",
+          "text": "Tell us which rooms or jobs you have in mind."
+        },
+        {
+          "title": "Talk it through",
+          "text": "We go over what you want and look at the space."
+        },
+        {
+          "title": "Get your quote",
+          "text": "You get a price before any work starts."
+        }
+      ]
+    },
+    {
+      "type": "text_photo",
+      "visible": false,
+      "menu_label": "About",
+      "heading": "About Maayin",
+      "text": "Write a few lines about the company here: who runs it, where you work and what you care about.",
+      "photo": "https://images.unsplash.com/photo-1618832515490-e181c4794a45?auto=format&fit=crop&q=75",
+      "photo_description": "Kitchen being renovated, with cabinets covered for protection",
+      "photo_side": "right",
+      "button_label": "",
+      "button_link": ""
+    },
+    {
+      "type": "reviews",
+      "visible": false,
+      "menu_label": "Reviews",
+      "heading": "What customers say",
+      "text": "",
+      "items": [
+        {
+          "quote": "Paste a real customer review here.",
+          "name": "Customer name",
+          "detail": "Kitchen remodel"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "visible": false,
+      "menu_label": "Questions",
+      "heading": "Common questions",
+      "text": "",
+      "items": [
+        {
+          "question": "Which areas do you cover?",
+          "answer": "Write your answer here."
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "visible": true,
+      "menu_label": "Contact",
+      "heading": "Tell us about your space",
+      "text": "Pick what you want help with and leave your details. We will get back to you.",
+      "button_label": "Send enquiry",
+      "success_heading": "Enquiry sent",
+      "success_text": "Thank you. We have your details and will be in touch.",
+      "message_label": "Describe your space or what you want",
+      "message_limit": 500,
+      "extra_questions": [
+        {
+          "label": "How would you like to meet?",
+          "kind": "choice",
+          "choices": [
+            "Online (first 30 minutes free)",
+            "In person (fee applies)"
+          ],
+          "required": false
+        }
+      ],
+      "email_subject": "New home interior enquiry"
+    }
+  ]
+}

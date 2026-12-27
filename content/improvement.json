@@ -1,0 +1,103 @@
+{
+  "menu_name": "Home improvement",
+  "seo_title": "Home improvement | Maayin Home Improvement Services",
+  "seo_description": "Remodeling, interior finishes, plumbing, electrical, HVAC, roofing, siding, windows, yards, pools, waterproofing and handyman work.",
+  "sections": [
+    {
+      "type": "hero",
+      "visible": true,
+      "heading": "Home improvement, inside and out.",
+      "text": "Remodeling, repairs and upkeep from one company. Choose a service below, or tell us what you need.",
+      "button_label": "Send an enquiry"
+    },
+    {
+      "type": "services",
+      "visible": true,
+      "menu_label": "Services",
+      "heading": "What we do",
+      "text": "Choose a service to see everything it includes.",
+      "layout": "plan"
+    },
+    {
+      "type": "gallery",
+      "visible": true,
+      "menu_label": "Ideas",
+      "heading": "Ideas for your home",
+      "text": "Looks to start the conversation. Select a photo to enlarge it."
+    },
+    {
+      "type": "steps",
+      "visible": false,
+      "menu_label": "",
+      "heading": "How it works",
+      "text": "",
+      "items": [
+        {
+          "title": "Send an enquiry",
+          "text": "Tell us which rooms or jobs you have in mind."
+        },
+        {
+          "title": "Talk it through",
+          "text": "We go over what you want and look at the space."
+        },
+        {
+          "title": "Get your quote",
+          "text": "You get a price before any work starts."
+        }
+      ]
+    },
+    {
+      "type": "text_photo",
+      "visible": false,
+      "menu_label": "About",
+      "heading": "About Maayin",
+      "text": "Write a few lines about the company here: who runs it, where you work and what you care about.",
+      "photo": "https://images.unsplash.com/photo-1618832515490-e181c4794a45?auto=format&fit=crop&q=75",
+      "photo_description": "Kitchen being renovated, with cabinets covered for protection",
+      "photo_side": "right",
+      "button_label": "",
+      "button_link": ""
+    },
+    {
+      "type": "reviews",
+      "visible": false,
+      "menu_label": "Reviews",
+      "heading": "What customers say",
+      "text": "",
+      "items": [
+        {
+          "quote": "Paste a real customer review here.",
+          "name": "Customer name",
+          "detail": "Kitchen remodel"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "visible": false,
+      "menu_label": "Questions",
+      "heading": "Common questions",
+      "text": "",
+      "items": [
+        {
+          "question": "Which areas do you cover?",
+          "answer": "Write your answer here."
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "visible": true,
+      "menu_label": "Contact",
+      "heading": "Tell us what you need done",
+      "text": "Pick one or more services and leave your details. We will get back to you.",
+      "button_label": "Send enquiry",
+      "success_heading": "Enquiry sent",
+      "success_text": "Thank you. We have your details and will be in touch.",
+      "message_label": "Describe what you want",
+      "message_limit": 500,
+      "extra_questions": [],
+      "email_subject": "New home improvement enquiry"
+    }
+  ]
+}

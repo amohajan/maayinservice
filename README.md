@@ -1,6 +1,12 @@
 # Maayin Home Improvement Services
 
-A one-page website with a private editor at `/admin`. Every save in the editor goes to GitHub, and Netlify rebuilds the site by itself, usually within a minute or two.
+A website with a private editor at `/admin`. It has three pages:
+
+- `/` the main page, where visitors choose
+- `/home-improvement/`
+- `/home-interior/`
+
+Every save in the editor goes to GitHub, and Netlify rebuilds the site by itself, usually within a minute or two.
 
 ## Put it online
 
@@ -36,14 +42,17 @@ Each person who edits the site needs a free GitHub account, added to the reposit
 
 | Screen | What it does |
 | --- | --- |
-| Services | Add, remove, hide and reorder services, with photos and descriptions. The form updates by itself. |
-| Photo gallery | Upload, caption and reorder photos. |
-| Page sections | Reorder, add or hide parts of the page. About, How it works, Reviews and Questions are ready but hidden. |
+| Services | Add, remove, hide and reorder services, and choose which page each one is on. The forms update by themselves. |
+| Photo gallery | Upload, caption and reorder photos, and choose which page they are on. |
+| Main page | The question, and the text and photo of the two choices. |
+| Home improvement page, Home interior page | Reorder, add or hide parts of each page. About, How it works, Reviews and Questions are ready but hidden. |
 | Company details and colors | Phone, email, address, hours, Pennsylvania contractor registration number, logo, social links, announcement bar, colors and Google description. |
 
-The two service options (Home improvement and Interior consultation) are under **Page sections > Ways to work with us**, including the prices.
+The online and in-person consultation options, including the prices, are under **Home interior page > Ways to work with us**.
 
-The label and character limit of the description box are under **Page sections > Enquiry form**. To ask customers something else in the form, open **Page sections > Enquiry form > Extra questions**.
+To change the description box or ask customers something else, open a page and then **Enquiry form**.
+
+Each page has its own form. In Netlify they are called `enquiry` (home improvement) and `interior-enquiry` (home interior). An email notification set to **Any form** covers both.
 
 ## Photos
 

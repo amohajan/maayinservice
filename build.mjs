@@ -4,9 +4,15 @@ import { readFileSync, writeFileSync, cpSync, rmSync, mkdirSync } from 'node:fs'
 
 const read = (name) => JSON.parse(readFileSync(new URL(`./content/${name}.json`, import.meta.url), 'utf8'));
 const settings = read('settings');
-const services = (read('services').services ?? []).filter((s) => s.name && s.visible !== false);
-const photos = (read('gallery').photos ?? []).filter((p) => p.photo);
-const sections = (read('page').sections ?? []).filter((s) => s.visible !== false);
+const allServices = (read('services').services ?? []).filter((s) => s.name && s.visible !== false);
+const allPhotos = (read('gallery').photos ?? []).filter((p) => p.photo);
+
+// The main page asks visitors to choose; each choice leads to its own page.
+const pages = {
+  home: { ...read('home'), url: '/' },
+  improvement: { ...read('improvement'), url: '/home-improvement/', form: 'enquiry' },
+  interior: { ...read('interior'), url: '/home-interior/', form: 'interior-enquiry' },
+};
 
 /* ---------- helpers ---------- */
 
@@ -55,17 +61,26 @@ const readableOn = (colour) => (luminance(colour) > 0.22 ? '#14191C' : '#FFFFFF'
 
 /* ---------- page ids and menu ---------- */
 
-const used = new Set();
-for (const s of sections) {
-  const base = s.type === 'contact' ? 'enquiry' : slug(s.menu_label || s.heading || s.type);
-  let id = base;
-  for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
-  used.add(id);
-  s.id = id;
+for (const [i, s] of allServices.entries()) s.id = `service-${i + 1}-${slug(s.name)}`;
+
+// What the page being built contains. openPage() fills these in, one page at a time.
+let current, sections, services, photos, contactId, menu;
+function openPage(key) {
+  current = pages[key];
+  sections = (current.sections ?? []).filter((s) => s.visible !== false);
+  services = allServices.filter((s) => s.kind === key || s.kind === 'form');
+  photos = allPhotos.filter((p) => !p.page || p.page === 'both' || p.page === key);
+  const used = new Set();
+  for (const s of sections) {
+    const base = s.type === 'contact' ? 'enquiry' : slug(s.menu_label || s.heading || s.type);
+    let id = base;
+    for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+    used.add(id);
+    s.id = id;
+  }
+  contactId = sections.find((s) => s.type === 'contact')?.id;
+  menu = sections.filter((s) => s.menu_label);
 }
-const contactId = sections.find((s) => s.type === 'contact')?.id;
-const menu = sections.filter((s) => s.menu_label);
-for (const [i, s] of services.entries()) s.id = `service-${i + 1}-${slug(s.name)}`;
 
 /* ---------- sections ---------- */
 
@@ -77,7 +92,7 @@ const intro = (s) =>
 
 // Lays any number of rooms out in full rows, like walls in a floor plan.
 function planRows(items) {
-  const rowCount = Math.ceil(items.length / 4);
+  const rowCount = Math.ceil(items.length / 3);
   const rows = [];
   let start = 0;
   for (let r = 0; r < rowCount; r++) {
@@ -100,8 +115,24 @@ const render = {
   ${when(s.photo, `<div class="hero-photo">${img(s.photo, s.photo_description, { eager: true })}</div>`)}
 </section>`,
 
+  choices: (s) => `
+<section class="wrap choose" id="${s.id}">
+  <div class="intro"><h1>${esc(s.heading)}</h1>${paragraphs(s.text)}</div>
+  <div class="choices-plan">${(s.items ?? [])
+    .map(
+      (x) => `
+    <a class="choice" href="${esc(pages[x.page]?.url ?? '/')}">
+      <span class="room-photo">${when(x.photo, img(x.photo, x.photo_description, { sizes: '(max-width: 760px) 100vw, 55vw', eager: true }))}</span>
+      <span class="tape">${esc(x.title)}</span>
+      <span class="choice-text"><span>${esc(x.text)}</span><span class="button">${esc(x.button_label || x.title)}</span></span>
+    </a>`,
+    )
+    .join('')}
+  </div>
+</section>`,
+
   services(s) {
-    const items = services.filter((x) => x.kind !== 'form' && (!s.show || s.show === 'all' || x.kind === s.show));
+    const items = services.filter((x) => x.kind !== 'form');
     if (!items.length) return '';
     const opener = (x) => `href="#${contactId ?? s.id}" data-open="${x.id}"`;
     const plan = () => `
@@ -114,7 +145,7 @@ const render = {
       <a class="room" ${opener(x)} style="flex-grow:${WIDTH[x.size] ?? WIDTH.medium}">
         <span class="room-photo">${when(x.photo, img(x.photo, '', { sizes: '(max-width: 760px) 100vw, 40vw', eager: true }))}</span>
         <span class="tape">${esc(x.name)}</span>
-        ${when(x.summary, `<span class="room-text">${esc(x.summary)}</span>`)}
+        ${when(x.summary || x.highlight, `<span class="room-text"><span>${esc(x.summary)}</span>${when(x.highlight, `<strong>${esc(x.highlight)}</strong>`)}</span>`)}
       </a>`,
           )
           .join('')}</div>`,
@@ -151,7 +182,7 @@ const render = {
       <h3>${esc(x.title)}</h3>
       ${paragraphs(x.text)}
       ${when(x.prices?.length, `<dl>${(x.prices ?? []).map((p) => `<div><dt>${esc(p.label)}</dt><dd>${esc(p.price)}</dd></div>`).join('')}</dl>`)}
-      ${when(x.button_label, `<a class="button" href="${esc(href)}"${when(service && contactId && !x.button_link, ` data-pick="${service?.id}"`)}>${esc(x.button_label)}</a>`)}
+      ${when(x.button_label, `<a class="button" href="${esc(href)}"${when(contactId && !x.button_link && x.form_choice, service ? ` data-pick="${service.id}"` : ` data-answer="${esc(x.form_choice)}"`)}>${esc(x.button_label)}</a>`)}
     </div>`;
     })
     .join('')}</div>
@@ -236,9 +267,9 @@ const render = {
       ${when(details.length, `<dl>${details.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`)}
     </div>
     <div class="form-card">
-      <form name="enquiry" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-website">
-        <input type="hidden" name="form-name" value="enquiry">
-        <input type="hidden" name="subject" value="New website enquiry">
+      <form name="${current.form}" class="enquiry-form" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-website">
+        <input type="hidden" name="form-name" value="${current.form}">
+        <input type="hidden" name="subject" value="${esc(s.email_subject || 'New website enquiry')}">
         <input type="hidden" name="services">
         <p hidden><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
         <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
@@ -269,9 +300,8 @@ const render = {
   },
 };
 
-const shownKinds = new Set(sections.filter((s) => s.type === 'services').map((s) => s.show || 'all'));
-const dialogs = services
-  .filter((x) => x.kind !== 'form' && (shownKinds.has('all') || shownKinds.has(x.kind)))
+const dialogs = () => services
+  .filter((x) => x.kind !== 'form')
   .map(
     (x) => `
 <dialog class="service-dialog" id="${x.id}" aria-labelledby="${x.id}-title">
@@ -292,13 +322,16 @@ const dialogs = services
 const name = settings.company_name || 'Home improvement';
 const c = settings.colours ?? {};
 const colours = {
-  bg: hex(c.background, '#F7F9FA'),
+  bg: hex(c.background, '#FDFEFE'),
+  top: hex(c.background_top, '#DBE8F1'),
+  middle: hex(c.background_middle, '#E2ECE1'),
+  bottom: hex(c.background_bottom, '#F3EADC'),
   ink: hex(c.text, '#20272B'),
   tape: hex(c.tape, '#76AEE8'),
   button: hex(c.button, '#174E96'),
 };
-const theme = `:root{--bg:${colours.bg};--ink:${colours.ink};--tape:${colours.tape};--on-tape:${readableOn(colours.tape)};--button:${colours.button};--on-button:${readableOn(colours.button)}}`;
-const shareImage = settings.seo?.share_image || services.find((s) => s.photo)?.photo;
+const theme = `:root{--bg:${colours.bg};--page-top:${colours.top};--page-middle:${colours.middle};--page-bottom:${colours.bottom};--ink:${colours.ink};--tape:${colours.tape};--on-tape:${readableOn(colours.tape)};--button:${colours.button};--on-button:${readableOn(colours.button)}}`;
+const shareImage = settings.seo?.share_image || allServices.find((s) => s.photo)?.photo;
 const social = (settings.social ?? []).filter((x) => x.url && x.name);
 const business = {
   '@context': 'https://schema.org',
@@ -321,37 +354,43 @@ const page = ({ title, body, home }) => `<!DOCTYPE html>
 <title>${esc(title)}</title>
 ${
   home
-    ? `<meta name="description" content="${esc(settings.seo?.description)}">
+    ? `<meta name="description" content="${esc(current.seo_description)}">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(settings.seo?.description)}">
+<meta property="og:description" content="${esc(current.seo_description)}">
 <meta property="og:type" content="website">
 ${when(shareImage, `<meta property="og:image" content="${esc(absolute(shareImage ?? ''))}">`)}
 <script type="application/ld+json">${JSON.stringify(business).replace(/</g, '\\u003c')}</script>`
     : '<meta name="robots" content="noindex">'
 }
-<meta name="theme-color" content="${colours.bg}">
+<meta name="theme-color" content="${colours.top}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>${theme}</style>
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body${when(home && current === pages.home, ' class="home"')}>
 <a class="skip" href="#main">Skip to content</a>
 ${when(settings.announcement, `<p class="announcement">${esc(settings.announcement)}</p>`)}
-<header class="site-header wrap">
-  <a class="brand" href="/">${settings.logo ? `<img src="${esc(settings.logo)}" alt="${esc(name)}">` : esc(name)}</a>
-  ${when(home && menu.length, `<nav aria-label="Main">${menu.map((s) => `<a href="#${s.id}">${esc(s.menu_label)}</a>`).join('')}</nav>`)}
+<header class="site-header"><div class="wrap header-row">
+  <a class="brand" href="/">${when(settings.logo, `<img src="${esc(settings.logo)}" alt="${settings.show_name === false ? esc(name) : ''}">`)}${when(!settings.logo || settings.show_name !== false, `<span>${esc(name)}</span>`)}</a>
+  ${when(
+    home && current !== pages.home,
+    `<nav aria-label="Main">${menu.map((s) => `<a href="#${s.id}">${esc(s.menu_label)}</a>`).join('')}${[pages.improvement, pages.interior]
+      .filter((p) => p !== current)
+      .map((p) => `<a class="switch" href="${p.url}">${esc(p.menu_name).replace(/^Home /, '<span>Home </span>')}</a>`)
+      .join('')}</nav>`,
+  )}
   <div class="header-actions">
     ${when(settings.phone, `<a href="${esc(telHref(settings.phone))}">${esc(settings.phone)}</a>`)}
     ${when(home && contactId && settings.header_button, `<a class="button small" href="#${contactId}">${esc(settings.header_button)}</a>`)}
   </div>
-</header>
+</div></header>
 <main id="main">${body}</main>
 <footer class="wrap site-footer">
   <p>&copy; ${new Date().getFullYear()} ${esc(name)}${when(settings.registration, `<br>Pennsylvania Home Improvement Contractor registration: ${esc(settings.registration)}`)}</p>
   ${when(social.length, `<ul>${social.map((x) => `<li><a href="${esc(link(x.url))}" rel="noopener">${esc(x.name)}</a></li>`).join('')}</ul>`)}
 </footer>
-${home ? `${dialogs}<dialog class="photo-dialog" aria-label="Photo"><img alt=""><button class="close" type="button" data-close aria-label="Close">&times;</button></dialog><script src="/script.js" defer></script>` : ''}
+${home && current !== pages.home ? `${dialogs()}<dialog class="photo-dialog" aria-label="Photo"><img alt=""><button class="close" type="button" data-close aria-label="Close">&times;</button></dialog><script src="/script.js" defer></script>` : ''}
 </body>
 </html>`;
 
@@ -361,14 +400,19 @@ rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist');
 cpSync('static', 'dist', { recursive: true });
 
-const body = sections
-  .map((s) => {
-    if (render[s.type]) return render[s.type](s);
-    console.warn(`Skipped a section with an unknown type: ${s.type}`);
-    return '';
-  })
-  .join('');
-writeFileSync('dist/index.html', page({ title: settings.seo?.title || name, body, home: true }));
+for (const key of Object.keys(pages)) {
+  openPage(key);
+  const body = sections
+    .map((s) => {
+      if (render[s.type]) return render[s.type](s);
+      console.warn(`Skipped a section with an unknown type: ${s.type}`);
+      return '';
+    })
+    .join('');
+  mkdirSync(`dist${current.url}`, { recursive: true });
+  writeFileSync(`dist${current.url}index.html`, page({ title: current.seo_title || name, body, home: true }));
+  console.log(`Built ${current.url} with ${sections.length} sections, ${services.length} services and ${photos.length} photos.`);
+}
 
 const contact = sections.find((s) => s.type === 'contact');
 writeFileSync(
@@ -381,7 +425,7 @@ writeFileSync(
 
 writeFileSync(
   'dist/favicon.svg',
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="${colours.ink}"/><rect x="3" y="8" width="26" height="17" fill="${colours.tape}" transform="rotate(-5 16 16)"/><text x="16" y="22" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="${readableOn(colours.tape)}">${esc([...name][0] ?? '')}</text></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="5" fill="${colours.button}"/><text x="16" y="23" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="${readableOn(colours.button)}">${esc([...name][0] ?? '')}</text></svg>`,
 );
 
 // Connects the /admin editor to whichever GitHub repository Netlify is building from.
@@ -393,5 +437,3 @@ const config = readFileSync('static/admin/config.yml', 'utf8')
   .replace('__REPO__', () => repo ?? 'owner/repository')
   .replace('__BRANCH__', () => branch);
 writeFileSync('dist/admin/config.yml', config);
-
-console.log(`Built ${sections.length} sections, ${services.length} services and ${photos.length} gallery photos.`);

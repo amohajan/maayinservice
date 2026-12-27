@@ -1,6 +1,6 @@
 // Service pop-ups, photo enlarging and the enquiry form.
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-const form = document.querySelector('form[name="enquiry"]');
+const form = document.querySelector('.enquiry-form');
 
 $$('[data-open]').forEach((opener) => {
   opener.setAttribute('role', 'button');
@@ -29,6 +29,14 @@ $$('[data-pick]').forEach((a) =>
     document.getElementById('services-error')?.setAttribute('hidden', '');
     document.querySelector(a.getAttribute('href')).scrollIntoView();
     document.getElementById('name')?.focus({ preventScroll: true });
+  }),
+);
+
+// Consultation buttons choose the matching answer in the form.
+$$('[data-answer]').forEach((a) =>
+  a.addEventListener('click', () => {
+    const option = $$('option', form ?? document).find((o) => o.text === a.dataset.answer);
+    if (option) option.selected = true;
   }),
 );
 

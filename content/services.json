@@ -3,11 +3,12 @@
     {
       "name": "Remodeling and additions",
       "visible": true,
-      "kind": "category",
+      "kind": "improvement",
       "size": "large",
       "photo": "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&q=75",
       "photo_description": "White and oak kitchen with a stone island and four stools",
       "summary": "Kitchens, bathrooms, basements and new space.",
+      "highlight": "",
       "details": "Update one room, rework the whole house or add on to it.",
       "includes": [
         "Kitchens, bathrooms and basements",
@@ -21,11 +22,12 @@
     {
       "name": "Interior finishes",
       "visible": true,
-      "kind": "category",
+      "kind": "improvement",
       "size": "medium",
       "photo": "https://images.unsplash.com/photo-1768839725085-829e6ac7ac26?auto=format&fit=crop&q=75",
       "photo_description": "Hands holding a taping knife loaded with joint compound",
       "summary": "Drywall, paint, floors, countertops and carpentry.",
+      "highlight": "",
       "details": "The surfaces you see and touch every day, repaired or replaced.",
       "includes": [
         "Drywall and plaster",
@@ -39,11 +41,12 @@
     {
       "name": "Plumbing, electrical and HVAC",
       "visible": true,
-      "kind": "category",
+      "kind": "improvement",
       "size": "large",
       "photo": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=75",
       "photo_description": "Electrician in a yellow hard hat working on a wall unit",
       "summary": "Water, power, heating, cooling and alarms.",
+      "highlight": "",
       "details": "The systems that keep your home running, as part of a remodel or as a single job.",
       "includes": [
         "Plumbing",
@@ -56,11 +59,12 @@
     {
       "name": "Roofing, siding and windows",
       "visible": true,
-      "kind": "category",
+      "kind": "improvement",
       "size": "medium",
       "photo": "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&q=75",
       "photo_description": "Shingled house with a wraparound porch and green lawn",
       "summary": "Roofs, walls, windows and doors.",
+      "highlight": "",
       "details": "Everything on the outside of the house that keeps the weather out.",
       "includes": [
         "Roofing",
@@ -74,11 +78,12 @@
     {
       "name": "Yard, patio and pool",
       "visible": true,
-      "kind": "category",
+      "kind": "improvement",
       "size": "medium",
       "photo": "https://images.unsplash.com/photo-1613685302957-3a6fc45346ef?auto=format&fit=crop&q=75",
       "photo_description": "Patio with timber seating, a rug and potted palms",
       "summary": "Decks, fences, paving, planting and pools.",
+      "highlight": "",
       "details": "Outdoor space to use and enjoy, from the ground up.",
       "includes": [
         "Decks, patios and porches",
@@ -95,11 +100,12 @@
     {
       "name": "Insulation and waterproofing",
       "visible": true,
-      "kind": "category",
+      "kind": "improvement",
       "size": "medium",
       "photo": "https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?auto=format&fit=crop&q=75",
       "photo_description": "Worker crouching beside pink insulation between wall studs",
       "summary": "Keep out water, drafts, pests and radon.",
+      "highlight": "",
       "details": "Protect the house and the people in it, or put things right after damage.",
       "includes": [
         "Insulation",
@@ -112,11 +118,12 @@
     {
       "name": "Handyman and cleaning",
       "visible": true,
-      "kind": "category",
+      "kind": "improvement",
       "size": "medium",
       "photo": "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=75",
       "photo_description": "Cordless drill on a dusty wooden floor",
       "summary": "Small repairs, locks, cleaning and washing.",
+      "highlight": "",
       "details": "The smaller jobs that keep a home in good shape.",
       "includes": [
         "Handyman services",
@@ -127,15 +134,100 @@
       ]
     },
     {
-      "name": "Interior consultation",
+      "name": "Measurements and floor plans",
       "visible": true,
-      "kind": "form",
+      "kind": "interior",
+      "size": "large",
+      "photo": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&crop=bottom&ar=2.3:1&q=75",
+      "photo_description": "Hand drawing a house plan beside a scale ruler",
+      "summary": "Exact sizes, drawn up before work begins.",
+      "highlight": "",
+      "details": "We measure your rooms so that everything you choose will fit.",
+      "includes": [
+        "Room measurements",
+        "Door, window and ceiling heights",
+        "Floor plans"
+      ]
+    },
+    {
+      "name": "Layout and space planning",
+      "visible": true,
+      "kind": "interior",
+      "size": "large",
+      "photo": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=75",
+      "photo_description": "Open living room and kitchen with a grey sofa",
+      "summary": "Where things go and how you move around.",
+      "highlight": "",
+      "details": "Make better use of the space you have, or plan how rooms could open up.",
+      "includes": [
+        "Furniture layouts",
+        "Open-plan ideas",
+        "Storage planning"
+      ]
+    },
+    {
+      "name": "Kitchen and bathroom design",
+      "visible": true,
+      "kind": "interior",
       "size": "medium",
-      "photo": "",
-      "photo_description": "",
-      "summary": "Design and measurements.",
-      "details": "",
-      "includes": []
+      "photo": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=75",
+      "photo_description": "Bathroom with a glass shower and double vanity",
+      "summary": "The rooms where every inch counts.",
+      "highlight": "",
+      "details": "Plan the cabinets, fixtures and finishes together before anything is ordered.",
+      "includes": [
+        "Cabinet and counter layouts",
+        "Shower, tub and vanity placement",
+        "Tile and fixture choices"
+      ]
+    },
+    {
+      "name": "Colors and materials",
+      "visible": true,
+      "kind": "interior",
+      "size": "medium",
+      "photo": "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&q=75",
+      "photo_description": "Paint roller applying blue paint to a white wall",
+      "summary": "Paint, flooring, tile and finishes that work together.",
+      "highlight": "",
+      "details": "See the choices side by side and settle on a palette for the room or the whole house.",
+      "includes": [
+        "Paint colors",
+        "Flooring and tile",
+        "Countertops and cabinet finishes"
+      ]
+    },
+    {
+      "name": "Furniture and lighting",
+      "visible": true,
+      "kind": "interior",
+      "size": "medium",
+      "photo": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=75",
+      "photo_description": "Yellow armchair beside a slim brass floor lamp",
+      "summary": "Pieces in the right size, light in the right place.",
+      "highlight": "",
+      "details": "Choose furniture that fits the room and lighting for how you use it.",
+      "includes": [
+        "Furniture selection",
+        "Light fixtures and placement",
+        "Rugs, curtains and blinds"
+      ]
+    },
+    {
+      "name": "Decorating and styling",
+      "visible": true,
+      "kind": "interior",
+      "size": "medium",
+      "photo": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&q=75",
+      "photo_description": "Dining room with green velvet chairs and a round mirror",
+      "summary": "The finishing touches that make it yours.",
+      "highlight": "",
+      "details": "Bring a finished room together, or refresh one without remodeling.",
+      "includes": [
+        "Interior decorating",
+        "Art, mirrors and accessories",
+        "Room refreshes"
+      ]
     },
     {
       "name": "Not sure yet",
@@ -145,6 +237,7 @@
       "photo": "",
       "photo_description": "",
       "summary": "",
+      "highlight": "",
       "details": "",
       "includes": []
     }

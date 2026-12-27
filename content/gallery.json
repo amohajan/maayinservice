@@ -1,49 +1,76 @@
 {
   "photos": [
     {
-      "photo": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=75",
-      "photo_description": "Bathroom with a glass shower and double vanity",
-      "caption": "Bathroom with a walk-in shower"
-    },
-    {
-      "photo": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=75",
-      "photo_description": "Open living room with a grey sofa and timber wall",
-      "caption": "Open living room and kitchen"
-    },
-    {
-      "photo": "https://images.unsplash.com/photo-1646592491963-07ff7e7c31f7?auto=format&fit=crop&q=75",
-      "photo_description": "Finished basement with a staircase, storage and a desk",
-      "caption": "Basement home office"
-    },
-    {
       "photo": "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&q=75",
       "photo_description": "House with wood siding and a stone chimney at dusk",
-      "caption": "Wood siding and a stone chimney"
+      "caption": "Wood siding and a stone chimney",
+      "page": "improvement"
     },
     {
       "photo": "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=75",
       "photo_description": "Pool with a wood deck and low stone walls",
-      "caption": "Pool, deck and stone walls"
+      "caption": "Pool, deck and stone walls",
+      "page": "improvement"
     },
     {
-      "photo": "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&q=75",
-      "photo_description": "Freshly painted hallway with an oak floor",
-      "caption": "Light wood floor, plain walls"
+      "photo": "https://images.unsplash.com/photo-1646592491963-07ff7e7c31f7?auto=format&fit=crop&q=75",
+      "photo_description": "Finished basement with a staircase, storage and a desk",
+      "caption": "Basement home office",
+      "page": "improvement"
     },
     {
       "photo": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&q=75",
       "photo_description": "White kitchen cabinets above a marble counter",
-      "caption": "White cabinets, marble counter"
+      "caption": "White cabinets, marble counter",
+      "page": "improvement"
+    },
+    {
+      "photo": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&q=75",
+      "photo_description": "Modern house with timber cladding and a paved driveway",
+      "caption": "Timber cladding and a paved driveway",
+      "page": "improvement"
+    },
+    {
+      "photo": "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&q=75",
+      "photo_description": "Freshly painted hallway with an oak floor",
+      "caption": "Light wood floor, plain walls",
+      "page": "improvement"
+    },
+    {
+      "photo": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=75",
+      "photo_description": "Living room with a grey sofa, leather stools and a brass floor lamp",
+      "caption": "Warm neutrals and leather",
+      "page": "interior"
     },
     {
       "photo": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&q=75",
       "photo_description": "Dark-walled bedroom with a pale upholstered bed",
-      "caption": "Dark walls in the bedroom"
+      "caption": "Dark walls in the bedroom",
+      "page": "interior"
     },
     {
-      "photo": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&q=75",
-      "photo_description": "Dining room with green velvet chairs and a round mirror",
-      "caption": "Dining room with new lighting"
+      "photo": "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&q=75",
+      "photo_description": "Living room with arched windows and exposed beams",
+      "caption": "Exposed beams and arched windows",
+      "page": "interior"
+    },
+    {
+      "photo": "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&q=75",
+      "photo_description": "Dark tiled bathroom with a freestanding tub",
+      "caption": "Dark tile, freestanding tub",
+      "page": "interior"
+    },
+    {
+      "photo": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&q=75",
+      "photo_description": "Bedroom with a tufted headboard and matching bench",
+      "caption": "Soft neutrals in the bedroom",
+      "page": "interior"
+    },
+    {
+      "photo": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&q=75",
+      "photo_description": "White bathroom with hanging plants by the window",
+      "caption": "White walls and greenery",
+      "page": "interior"
     }
   ]
 }
